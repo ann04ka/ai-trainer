@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  # PostgreSQL база данных
+  postgres:
+    image: postgres:15
+    container_name: ai_trainer_db
+    environment:
+      POSTGRES_DB: ai_trainer
+      POSTGRES_USER: ai_trainer_user
+      POSTGRES_PASSWORD: ai_trainer_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ../database/seed_data.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    networks:
+      - ai_trainer_network
+    restart: unless-stopped
+
+  # Backend API
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../docker/Dockerfile.backend
+    container_name: ai_trainer_backend
+    environment:
+      DATABASE_URL: postgresql://ai_trainer_user:ai_trainer_password@postgres:5432/ai_trainer
+      LANGFLOW_URL: http://langflow:7860
+      AI_PROVIDER: deepseek
+      AI_API_KEY: ${AI_API_KEY:-your_api_key_here}
+      AI_MODEL: deepseek-chat
+      SECRET_KEY: ${SECRET_KEY:-your_secret_key_here}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    volumes:
+      - ../backend:/app
+    networks:
+      - ai_trainer_network
+    restart: unless-stopped
+
+  # Langflow для AI обработки
+  langflow:
+    build:
+      context: ../langflow
+      dockerfile: ../docker/Dockerfile.langflow
+    container_name: ai_trainer_langflow
+    environment:
+      LANGFLOW_DATABASE_URL: sqlite:///./langflow.db
+      LANGFLOW_CACHE_ENABLED: "true"
+      BACKEND_URL: http://backend:8000
+      AI_API_KEY: ${AI_API_KEY:-your_api_key_here}
+    ports:
+      - "7860:7860"
+    volumes:
+      - ../langflow:/app
+      - langflow_data:/app/data
+    networks:
+      - ai_trainer_network
+    restart: unless-stopped
+
+  # Frontend React приложение
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: ../docker/Dockerfile.frontend
+    container_name: ai_trainer_frontend
+    environment:
+      REACT_APP_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+    networks:
+      - ai_trainer_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  langflow_data:
+
+networks:
+  ai_trainer_network:
+    driver: bridge

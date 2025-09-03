@@ -1,0 +1,108 @@
+{
+  "data": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "ChatInput",
+        "position": {"x": 100, "y": 100},
+        "data": {
+          "template": {
+            "input_value": {
+              "type": "str",
+              "required": true,
+              "placeholder": "Введите сообщение",
+              "show": true
+            }
+          }
+        }
+      },
+      {
+        "id": "system_prompt",
+        "type": "SystemMessage", 
+        "position": {"x": 300, "y": 100},
+        "data": {
+          "template": {
+            "template": {
+              "type": "str",
+              "required": true,
+              "value": "Вы - AI-коуч для тренировки soft-skills. Ваша задача - проводить диалоговые тренировки согласно заданным сценариям. Отвечайте конструктивно и помогайте развивать навыки пользователя.",
+              "show": true
+            }
+          }
+        }
+      },
+      {
+        "id": "ai_model",
+        "type": "ChatOpenAI",
+        "position": {"x": 500, "y": 100},
+        "data": {
+          "template": {
+            "api_key": {
+              "type": "str",
+              "required": true,
+              "password": true
+            },
+            "model": {
+              "type": "str", 
+              "value": "gpt-4o-mini",
+              "options": ["gpt-4o-mini", "gpt-4o", "deepseek-chat"],
+              "show": true
+            },
+            "temperature": {
+              "type": "float",
+              "value": 0.7,
+              "show": true
+            },
+            "max_tokens": {
+              "type": "int",
+              "value": 1500,
+              "show": true
+            }
+          }
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "ChatOutput",
+        "position": {"x": 700, "y": 100},
+        "data": {
+          "template": {
+            "input_value": {
+              "type": "str",
+              "required": true,
+              "show": true
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "input_node",
+        "target": "ai_model",
+        "sourceHandle": "output",
+        "targetHandle": "input"
+      },
+      {
+        "id": "e2",
+        "source": "system_prompt", 
+        "target": "ai_model",
+        "sourceHandle": "output",
+        "targetHandle": "system_message"
+      },
+      {
+        "id": "e3",
+        "source": "ai_model",
+        "target": "output_node",
+        "sourceHandle": "output",
+        "targetHandle": "input"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  }
+}

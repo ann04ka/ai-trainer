@@ -1,0 +1,28 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# 1. Системные зависимости
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    curl \
+  && rm -rf /var/lib/apt/lists/*
+
+# 2. Устанавливаем Python-зависимости
+COPY requirements.txt ./
+RUN pip install --no-cache-dir --use-feature=fast-deps -r requirements.txt
+
+# 3. Копируем кастомные компоненты и потоки
+COPY components/ ./components/
+COPY flows/      ./flows/
+
+# 4. Каталог для данных
+RUN mkdir -p /app/data
+
+# 5. Открываем порт Langflow
+EXPOSE 7860
+
+# 6. Команда запуска
+# CMD ["langflow", "run", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["python", "-m", "langflow", "run", "--host", "0.0.0.0", "--port", "7860"]
