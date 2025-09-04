@@ -5,64 +5,51 @@ import Loading from '../common/Loading';
 const ScenarioManager = () => {
   const [scenarios, setScenarios] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [showCreateForm, setShowCreateForm] = useState(false);
-
-  useEffect(() => {
-    loadScenarios();
-  }, []);
 
   const loadScenarios = async () => {
+    setLoading(true);
     try {
       const data = await adminService.getScenarios();
-      setScenarios(data.scenarios);
+      if (Array.isArray(data)) {
+        setScenarios(data);
+      } else {
+        console.warn('Нестандартный формат сценариев:', data);
+        setScenarios([]);
+      }
     } catch (error) {
       console.error('Ошибка загрузки сценариев:', error);
+      setScenarios([]);
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    loadScenarios();
+  }, []);
+
   if (loading) {
-    return <Loading message="Загрузка сценариев..." />;
+    return <Loading />;
+  }
+
+  if (!scenarios.length) {
+    return <div>Сценарии не найдены :(</div>;
   }
 
   return (
-    <div className="container">
-      <div className="scenario-manager">
-        <div className="manager-header">
-          <h1>Управление сценариями</h1>
-          <button 
-            onClick={() => setShowCreateForm(true)}
-            className="btn btn-primary"
-          >
-            + Создать сценарий
-          </button>
-        </div>
-
-        <div className="scenarios-list">
-          {scenarios.length === 0 ? (
-            <p>Сценарии не найдены</p>
-          ) : (
-            <div className="scenarios-grid">
-              {scenarios.map(scenario => (
-                <div key={scenario.id} className="scenario-card">
-                  <h3>{scenario.name}</h3>
-                  <p>{scenario.description}</p>
-                  <div className="scenario-meta">
-                    <span>Тон: {scenario.tone}</span>
-                    <span>Вопросов: {scenario.questions_count}</span>
-                  </div>
-                  <div className="scenario-actions">
-                    <button className="btn btn-secondary">Редактировать</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+    <div>
+      <h2>Управление сценариями</h2>
+      <ul>
+        {scenarios.map((scenario) => (
+          <li key={scenario.id}>
+            <h3>{scenario.title || 'Без названия'}</h3>
+            <p>{scenario.description || 'Без описания'}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };
 
 export default ScenarioManager;
+
