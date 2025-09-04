@@ -1,3 +1,5 @@
+// src/api.js
+
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
 class ApiService {
@@ -7,22 +9,39 @@ class ApiService {
 
   async request(endpoint, options = {}) {
     const url = `${this.baseURL}${endpoint}`;
-    const config = {
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
-      ...options,
+
+    // Определяем, используем ли FormData
+    const useForm = options.body instanceof FormData;
+
+    // Заголовки: для JSON и для FormData
+    const headers = {
+      ...(
+        useForm
+          ? { ...options.headers }
+          : { 'Content-Type': 'application/json', ...options.headers }
+      ),
     };
 
-    // Добавляем токен авторизации если есть
+    // Добавляем токен, если он есть
     const token = localStorage.getItem('token');
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      headers.Authorization = `Bearer ${token}`;
     }
+
+    const config = {
+      ...options,
+      headers,
+    };
 
     try {
       const response = await fetch(url, config);
+
+      if (response.status === 204) {
+        // Нет контента
+        return null;
+      }
+
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         if (response.status === 401) {
@@ -30,40 +49,38 @@ class ApiService {
           window.location.href = '/login';
           return;
         }
-
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+        throw new Error(data.detail || `HTTP error! status: ${response.status}`);
       }
 
-      return await response.json();
+      return data;
     } catch (error) {
       console.error('API request failed:', error);
       throw error;
     }
   }
 
-  async get(endpoint) {
-    return this.request(endpoint);
+  get(endpoint) {
+    return this.request(endpoint, { method: 'GET' });
   }
 
-  async post(endpoint, data) {
+  post(endpoint, body, options = {}) {
     return this.request(endpoint, {
       method: 'POST',
-      body: JSON.stringify(data),
+      body,
+      ...options,
     });
   }
 
-  async put(endpoint, data) {
+  put(endpoint, body, options = {}) {
     return this.request(endpoint, {
       method: 'PUT',
-      body: JSON.stringify(data),
+      body,
+      ...options,
     });
   }
 
-  async delete(endpoint) {
-    return this.request(endpoint, {
-      method: 'DELETE',
-    });
+  delete(endpoint) {
+    return this.request(endpoint, { method: 'DELETE' });
   }
 }
 
@@ -72,109 +89,108 @@ const apiService = new ApiService();
 // Auth Service
 export const authService = {
   async login(credentials) {
-    const formData = new FormData();
+    const formData = new URLSearchParams();
     formData.append('username', credentials.username);
     formData.append('password', credentials.password);
 
-    return apiService.request('/api/auth/login', {
+    const data = await apiService.request('/api/auth/login', {
       method: 'POST',
-      headers: {},
       body: formData,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
     });
+
+    if (data && data.access_token) {
+      localStorage.setItem('token', data.access_token);
+    }
+
+    return data;
   },
 
-  async register(userData) {
-    return apiService.post('/api/auth/register', userData);
+  register(userData) {
+    return apiService.post(
+      '/api/auth/register',
+      JSON.stringify(userData),
+      { headers: { 'Content-Type': 'application/json' } }
+    );
   },
 
-  async getCurrentUser() {
+  getCurrentUser() {
     return apiService.get('/api/auth/me');
   },
 };
 
 // Scenario Service
 export const scenarioService = {
-  async getScenarios() {
+  getScenarios() {
     return apiService.get('/api/scenarios/');
   },
-
-  async getScenario(id) {
+  getScenario(id) {
     return apiService.get(`/api/scenarios/${id}`);
-  },
-
-  async getScenarioQuestions(id) {
-    return apiService.get(`/api/scenarios/${id}/questions`);
   },
 };
 
 // Training Service
 export const trainingService = {
-  async startSession(scenarioId) {
-    return apiService.post('/api/training/sessions/start', null, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ scenario_id: scenarioId }),
-    });
+  startSession(scenarioId) {
+    return apiService.post(
+      '/api/training/start',
+      JSON.stringify({ scenario_id: scenarioId }),
+      { headers: { 'Content-Type': 'application/json' } }
+    );
   },
 
-  async sendMessage(sessionId, message) {
-    return apiService.post(`/api/training/sessions/${sessionId}/message`, {
-      message: message,
-    });
+  completeSession(sessionId, score, feedback = null) {
+    return apiService.put(
+      `/api/training/sessions/${sessionId}/complete`,
+      JSON.stringify({ score, feedback }),
+      { headers: { 'Content-Type': 'application/json' } }
+    );
   },
 
-  async requestHint(sessionId, questionId = null) {
-    const params = questionId ? `?question_id=${questionId}` : '';
-    return apiService.post(`/api/training/sessions/${sessionId}/hint${params}`);
-  },
-
-  async requestEvaluation(sessionId) {
-    return apiService.post(`/api/training/sessions/${sessionId}/evaluate`);
-  },
-
-  async getSessionHistory(sessionId) {
-    return apiService.get(`/api/training/sessions/${sessionId}/history`);
-  },
-
-  async getMySessions() {
-    return apiService.get('/api/training/sessions/my');
+  sendMessage(sessionId, message) {
+    return apiService.post(
+      `/api/training/chat/${sessionId}`,
+      JSON.stringify({ message }),
+      { headers: { 'Content-Type': 'application/json' } }
+    );
   },
 };
 
 // Admin Service
 export const adminService = {
-  async getDashboard() {
-    return apiService.get('/api/admin/dashboard');
-  },
-
-  async getScenarios() {
-    return apiService.get('/api/admin/scenarios');
-  },
-
-  async createScenario(scenarioData) {
-    return apiService.post('/api/admin/scenarios', scenarioData);
-  },
-
-  async deleteScenario(scenarioId) {
-    return apiService.delete(`/api/admin/scenarios/${scenarioId}`);
-  },
-
-  async getScenarioQuestions(scenarioId) {
-    return apiService.get(`/api/admin/scenarios/${scenarioId}/questions`);
-  },
-
-  async addScenarioQuestion(scenarioId, questionData) {
-    return apiService.post(`/api/admin/scenarios/${scenarioId}/questions`, questionData);
-  },
-
-  async getUsers() {
+  getUsers() {
     return apiService.get('/api/admin/users');
   },
 
-  async getSessions() {
-    return apiService.get('/api/admin/sessions');
+  updateUserRole(userId, role) {
+    return apiService.put(
+      `/api/admin/users/${userId}/role?role=${role}`,
+      null
+    );
+  },
+
+  deleteUser(userId) {
+    return apiService.delete(`/api/admin/users/${userId}`);
+  },
+
+  getScenarios() {
+    return apiService.get('/api/admin/scenarios');
+  },
+
+  createScenario(scenarioData) {
+    return apiService.post(
+      '/api/admin/scenarios',
+      JSON.stringify(scenarioData),
+      { headers: { 'Content-Type': 'application/json' } }
+    );
+  },
+
+  deleteScenario(scenarioId) {
+    return apiService.delete(`/api/admin/scenarios/${scenarioId}`);
   },
 };
 
 export default apiService;
+

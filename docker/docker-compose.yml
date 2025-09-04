@@ -1,29 +1,43 @@
-version: '3.8'
+version: "3.8"
+
+networks:
+  ai_trainer_network:
+    driver: bridge
 
 services:
-  # PostgreSQL база данных
   postgres:
     image: postgres:15
     container_name: ai_trainer_db
     environment:
-      POSTGRES_DB: ai_trainer
       POSTGRES_USER: ai_trainer_user
       POSTGRES_PASSWORD: ai_trainer_password
+      POSTGRES_DB: ai_trainer
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
       - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ../database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
-      - ../database/seed_data.sql:/docker-entrypoint-initdb.d/02-seed.sql
     networks:
       - ai_trainer_network
     restart: unless-stopped
 
-  # Backend API
+  langflow:
+    image: langflowai/langflow:latest
+    container_name: ai_trainer_langflow
+    ports:
+      - "7860:7860"
+    expose:
+      - "7860"
+    environment:
+      HOST: "0.0.0.0"
+    networks:
+      - ai_trainer_network
+    restart: unless-stopped
+
   backend:
     build:
       context: ../backend
-      dockerfile: ../docker/Dockerfile.backend
+      dockerfile: Dockerfile
     container_name: ai_trainer_backend
     environment:
       DATABASE_URL: postgresql://ai_trainer_user:ai_trainer_password@postgres:5432/ai_trainer
@@ -32,37 +46,20 @@ services:
       AI_API_KEY: ${AI_API_KEY:-your_api_key_here}
       AI_MODEL: deepseek-chat
       SECRET_KEY: ${SECRET_KEY:-your_secret_key_here}
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
     ports:
       - "8000:8000"
+    expose:
+      - "8000"
     depends_on:
       - postgres
+      - langflow
     volumes:
       - ../backend:/app
     networks:
       - ai_trainer_network
     restart: unless-stopped
 
-  # Langflow для AI обработки
-  langflow:
-    build:
-      context: ../langflow
-      dockerfile: ../docker/Dockerfile.langflow
-    container_name: ai_trainer_langflow
-    environment:
-      LANGFLOW_DATABASE_URL: sqlite:///./langflow.db
-      LANGFLOW_CACHE_ENABLED: "true"
-      BACKEND_URL: http://backend:8000
-      AI_API_KEY: ${AI_API_KEY:-your_api_key_here}
-    ports:
-      - "7860:7860"
-    volumes:
-      - ../langflow:/app
-      - langflow_data:/app/data
-    networks:
-      - ai_trainer_network
-    restart: unless-stopped
-
-  # Frontend React приложение
   frontend:
     build:
       context: ../frontend
@@ -72,19 +69,14 @@ services:
       REACT_APP_API_URL: http://localhost:8000
     ports:
       - "3000:3000"
+    expose:
+      - "3000"
     depends_on:
       - backend
-    volumes:
-      - ../frontend:/app
-      - /app/node_modules
     networks:
       - ai_trainer_network
     restart: unless-stopped
 
 volumes:
-  postgres_data:
-  langflow_data:
+  pgdata:
 
-networks:
-  ai_trainer_network:
-    driver: bridge
