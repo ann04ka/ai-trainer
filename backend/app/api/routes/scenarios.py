@@ -1,109 +1,104 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
 from typing import List
-from pydantic import BaseModel
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
 
-from app.database.connection import get_db
-from app.database.models import Scenario, ScenarioQuestion, User
-from app.api.deps import get_current_user
+from app.api.deps import get_db, get_current_user
+from app.api.schemas import ScenarioCreate, ScenarioUpdate, ScenarioResponse
+from app.database.models import Scenario, User
 
 router = APIRouter()
 
-class ScenarioResponse(BaseModel):
-    id: int
-    name: str
-    description: str = None
-    tone: str
-    evaluation_type: str
-    status: str
-
-class QuestionResponse(BaseModel):
-    id: int
-    question_order: int
-    question_text: str
-    skill: str = None
-    hint: str = None
-
 @router.get("/", response_model=List[ScenarioResponse])
-async def get_scenarios(
+def get_scenarios(
+    skip: int = 0,
+    limit: int = 100,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    """Получить список доступных сценариев"""
-    scenarios = db.query(Scenario).filter(
-        Scenario.status == "active"
-    ).all()
+    scenarios = db.query(Scenario).filter(Scenario.is_active == True).offset(skip).limit(limit).all()
+    return scenarios
 
-    return [ScenarioResponse(**scenario.__dict__) for scenario in scenarios]
-
-@router.get("/{scenario_id}")
-async def get_scenario(
+@router.get("/{scenario_id}", response_model=ScenarioResponse)
+def get_scenario(
     scenario_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    """Получить детали сценария"""
-    scenario = db.query(Scenario).filter(
-        Scenario.id == scenario_id,
-        Scenario.status == "active"
-    ).first()
-
+    scenario = db.query(Scenario).filter(Scenario.id == scenario_id, Scenario.is_active == True).first()
     if not scenario:
-        raise HTTPException(status_code=404, detail="Сценарий не найден")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Scenario not found"
+        )
+    return scenario
 
-    return ScenarioResponse(**scenario.__dict__)
+@router.post("/", response_model=ScenarioResponse, status_code=status.HTTP_201_CREATED)
+def create_scenario(
+    scenario: ScenarioCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    new_scenario = Scenario(
+        name=scenario.name,
+        description=scenario.description,
+        content=scenario.content,
+        difficulty=scenario.difficulty,
+        category=scenario.category,
+        creator_id=current_user.id
+    )
+    db.add(new_scenario)
+    db.commit()
+    db.refresh(new_scenario)
+    return new_scenario
 
-@router.get("/{scenario_id}/questions")
-async def get_scenario_questions(
+@router.put("/{scenario_id}", response_model=ScenarioResponse)
+def update_scenario(
+    scenario_id: int,
+    scenario_update: ScenarioUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    scenario = db.query(Scenario).filter(Scenario.id == scenario_id).first()
+    if not scenario:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Scenario not found"
+        )
+
+    # Проверяем права доступа
+    if scenario.creator_id != current_user.id and current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not enough permissions"
+        )
+
+    for field, value in scenario_update.dict(exclude_unset=True).items():
+        setattr(scenario, field, value)
+
+    db.commit()
+    db.refresh(scenario)
+    return scenario
+
+@router.delete("/{scenario_id}")
+def delete_scenario(
     scenario_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    """Получить вопросы сценария"""
-    scenario = db.query(Scenario).filter(
-        Scenario.id == scenario_id,
-        Scenario.status == "active"
-    ).first()
-
+    scenario = db.query(Scenario).filter(Scenario.id == scenario_id).first()
     if not scenario:
-        raise HTTPException(status_code=404, detail="Сценарий не найден")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Scenario not found"
+        )
 
-    questions = db.query(ScenarioQuestion).filter(
-        ScenarioQuestion.scenario_id == scenario_id
-    ).order_by(ScenarioQuestion.question_order).all()
+    # Проверяем права доступа
+    if scenario.creator_id != current_user.id and current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not enough permissions"
+        )
 
-    return {
-        "scenario_id": scenario_id,
-        "questions": [
-            {
-                "id": q.id,
-                "question_order": q.question_order,
-                "question_text": q.question_text,
-                "skill": q.skill,
-                "hint": q.hint
-            }
-            for q in questions
-        ]
-    }
-
-@router.get("/questions/{question_id}")
-async def get_question(
-    question_id: int,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
-):
-    """Получить детали вопроса"""
-    question = db.query(ScenarioQuestion).filter(
-        ScenarioQuestion.id == question_id
-    ).first()
-
-    if not question:
-        raise HTTPException(status_code=404, detail="Вопрос не найден")
-
-    return {
-        "id": question.id,
-        "scenario_id": question.scenario_id,
-        "question_text": question.question_text,
-        "hint": question.hint,
-        "skill": question.skill
-    }
+    scenario.is_active = False
+    db.commit()
+    return {"message": "Scenario deleted successfully"}
