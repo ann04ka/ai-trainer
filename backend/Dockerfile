@@ -2,32 +2,29 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Установка системных зависимостей
-RUN apt-get update && apt-get install -y \
-    gcc \
-    postgresql-client \
+# Устанавливаем системные зависимости для bcc и Brlapi
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+      build-essential \
+      python3-dev \
+      libbcc-dev \
+      libbrlapi-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Копирование файлов зависимостей
+# Копируем requirements и обновляем pip
 COPY requirements.txt .
+RUN python -m pip install --upgrade pip
 
-# Установка Python зависимостей
-RUN pip install --no-cache-dir -r requirements.txt
+# Устанавливаем только те пакеты, которые доступны в PyPI
+# Пропускаем bcc и Brlapi, т.к. они поставляются через системные библиотеки
+RUN grep -Ev '^(bcc|Brlapi)==.*' requirements.txt > reqs_clean.txt && \
+    pip install --no-cache-dir -r reqs_clean.txt
 
-# Копирование исходного кода
-COPY . .
+# Копируем приложение
+COPY app ./app
+COPY .env.example .env
 
-# Создание непривилегированного пользователя
-RUN useradd --create-home --shell /bin/bash app \
-    && chown -R app:app /app
-USER app
-
-# Переменные окружения
-ENV PYTHONPATH=/app
-ENV PYTHONUNBUFFERED=1
-
-# Открытие порта
 EXPOSE 8000
 
-# Команда запуска
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+

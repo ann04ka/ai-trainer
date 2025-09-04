@@ -1,4 +1,4 @@
-// src/api.js
+// src/services/api.js
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
@@ -7,22 +7,18 @@ class ApiService {
     this.baseURL = API_BASE_URL;
   }
 
+  // Универсальный метод для всех запросов
   async request(endpoint, options = {}) {
     const url = `${this.baseURL}${endpoint}`;
-
-    // Определяем, используем ли FormData
-    const useForm = options.body instanceof FormData;
-
-    // Заголовки: для JSON и для FormData
+    const useForm = options.body instanceof URLSearchParams;
     const headers = {
-      ...(
-        useForm
-          ? { ...options.headers }
-          : { 'Content-Type': 'application/json', ...options.headers }
-      ),
+      ...(useForm
+        ? { 'Content-Type': 'application/x-www-form-urlencoded' }
+        : { 'Content-Type': 'application/json' }),
+      ...options.headers,
     };
 
-    // Добавляем токен, если он есть
+    // Добавляем токен, если есть
     const token = localStorage.getItem('token');
     if (token) {
       headers.Authorization = `Bearer ${token}`;
@@ -33,30 +29,22 @@ class ApiService {
       headers,
     };
 
-    try {
-      const response = await fetch(url, config);
+    const response = await fetch(url, config);
+    // Пытаемся распарсить JSON, если он есть
+    const data = await response.json().catch(() => ({}));
 
-      if (response.status === 204) {
-        // Нет контента
-        return null;
+    if (!response.ok) {
+      // Обрабатываем неавторизованный доступ
+      if (response.status === 401 || data.detail === 'Not authenticated') {
+        localStorage.removeItem('token');
+        window.location.href = '/login';
+        return;
       }
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        if (response.status === 401) {
-          localStorage.removeItem('token');
-          window.location.href = '/login';
-          return;
-        }
-        throw new Error(data.detail || `HTTP error! status: ${response.status}`);
-      }
-
-      return data;
-    } catch (error) {
-      console.error('API request failed:', error);
-      throw error;
+      // Иные ошибки
+      throw new Error(data.detail || `HTTP error! status: ${response.status}`);
     }
+
+    return data;
   }
 
   get(endpoint) {
@@ -64,19 +52,11 @@ class ApiService {
   }
 
   post(endpoint, body, options = {}) {
-    return this.request(endpoint, {
-      method: 'POST',
-      body,
-      ...options,
-    });
+    return this.request(endpoint, { method: 'POST', body, ...options });
   }
 
   put(endpoint, body, options = {}) {
-    return this.request(endpoint, {
-      method: 'PUT',
-      body,
-      ...options,
-    });
+    return this.request(endpoint, { method: 'PUT', body, ...options });
   }
 
   delete(endpoint) {
@@ -89,6 +69,7 @@ const apiService = new ApiService();
 // Auth Service
 export const authService = {
   async login(credentials) {
+    // Для OAuth2PasswordRequestForm => application/x-www-form-urlencoded
     const formData = new URLSearchParams();
     formData.append('username', credentials.username);
     formData.append('password', credentials.password);
@@ -96,9 +77,6 @@ export const authService = {
     const data = await apiService.request('/api/auth/login', {
       method: 'POST',
       body: formData,
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
     });
 
     if (data && data.access_token) {
@@ -111,8 +89,7 @@ export const authService = {
   register(userData) {
     return apiService.post(
       '/api/auth/register',
-      JSON.stringify(userData),
-      { headers: { 'Content-Type': 'application/json' } }
+      JSON.stringify(userData)
     );
   },
 
@@ -121,7 +98,7 @@ export const authService = {
   },
 };
 
-// Scenario Service
+// Scenario Service (для обычных пользователей)
 export const scenarioService = {
   getScenarios() {
     return apiService.get('/api/scenarios/');
@@ -136,24 +113,19 @@ export const trainingService = {
   startSession(scenarioId) {
     return apiService.post(
       '/api/training/start',
-      JSON.stringify({ scenario_id: scenarioId }),
-      { headers: { 'Content-Type': 'application/json' } }
+      JSON.stringify({ scenario_id: scenarioId })
     );
   },
-
   completeSession(sessionId, score, feedback = null) {
     return apiService.put(
       `/api/training/sessions/${sessionId}/complete`,
-      JSON.stringify({ score, feedback }),
-      { headers: { 'Content-Type': 'application/json' } }
+      JSON.stringify({ score, feedback })
     );
   },
-
   sendMessage(sessionId, message) {
     return apiService.post(
       `/api/training/chat/${sessionId}`,
-      JSON.stringify({ message }),
-      { headers: { 'Content-Type': 'application/json' } }
+      JSON.stringify({ message })
     );
   },
 };
@@ -163,32 +135,42 @@ export const adminService = {
   getUsers() {
     return apiService.get('/api/admin/users');
   },
-
   updateUserRole(userId, role) {
     return apiService.put(
-      `/api/admin/users/${userId}/role?role=${role}`,
-      null
+      `/api/admin/users/${userId}/role?role=${role}`
     );
   },
-
   deleteUser(userId) {
     return apiService.delete(`/api/admin/users/${userId}`);
   },
-
   getScenarios() {
     return apiService.get('/api/admin/scenarios');
   },
-
   createScenario(scenarioData) {
     return apiService.post(
       '/api/admin/scenarios',
-      JSON.stringify(scenarioData),
-      { headers: { 'Content-Type': 'application/json' } }
+      JSON.stringify(scenarioData)
     );
   },
-
   deleteScenario(scenarioId) {
     return apiService.delete(`/api/admin/scenarios/${scenarioId}`);
+  },
+  async getDashboard() {
+    try {
+      const [users, scenarios] = await Promise.all([
+        this.getUsers().catch(() => []),
+        this.getScenarios().catch(() => []),
+      ]);
+      return {
+        stats: {
+          totalUsers: Array.isArray(users) ? users.length : 0,
+          totalScenarios: Array.isArray(scenarios) ? scenarios.length : 0,
+          activeSessions: 0,
+        },
+      };
+    } catch {
+      return { stats: { totalUsers: 0, totalScenarios: 0, activeSessions: 0 } };
+    }
   },
 };
 
