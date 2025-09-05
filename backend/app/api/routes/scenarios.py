@@ -15,7 +15,7 @@ def get_scenarios(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    scenarios = db.query(Scenario).filter(Scenario.is_active == True).offset(skip).limit(limit).all()
+    scenarios = db.query(Scenario).filter(Scenario.status == "active").offset(skip).limit(limit).all()
     return scenarios
 
 @router.get("/{scenario_id}", response_model=ScenarioResponse)
