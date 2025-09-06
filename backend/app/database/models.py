@@ -4,7 +4,7 @@ from app.database.connection import Base
 
 class User(Base):
     __tablename__ = "users"
-
+    
     id = Column(Integer, primary_key=True, index=True)
     full_name = Column(String(255), nullable=False)
     email = Column(String(255), unique=True, nullable=False, index=True)
@@ -16,31 +16,35 @@ class User(Base):
     is_active = Column(Boolean, default=True)
     created_at = Column(TIMESTAMP, server_default=func.now())
     updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
-
+    
     # Relationships
-    created_scenarios = relationship("Scenario", back_populates="creator")
     training_sessions = relationship("TrainingSession", back_populates="user")
 
 class Scenario(Base):
     __tablename__ = "scenarios"
-
+    
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String(255), nullable=False)
+    scenario_type = Column(String(50), nullable=False)
+    title = Column(String(255), nullable=False)
+    name = Column(String(255), nullable=False, unique=True, index=True)
     description = Column(Text)
-    tone = Column(String(50), default="neutral")
-    evaluation_type = Column(String(50), default="both")
-    status = Column(String(50), default="active")
-    created_by = Column(Integer, ForeignKey("users.id"))
+    scenarios_type_id = Column(Integer)
+    difficulty_level = Column(Integer)
+    hint = Column(Text)
+    difficulty = Column(Integer)
+    priority_level = Column(Integer)
+    category_id = Column(Integer)
+    tone_type_id = Column(Integer)
+   # status = Column(String(50), default="active")
     created_at = Column(TIMESTAMP, server_default=func.now())
     updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
-
+    
     # Relationships
-    creator = relationship("User", back_populates="created_scenarios")
     training_sessions = relationship("TrainingSession", back_populates="scenario")
 
 class TrainingSession(Base):
     __tablename__ = "training_sessions"
-
+    
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
     scenario_id = Column(Integer, ForeignKey("scenarios.id"))
@@ -49,7 +53,7 @@ class TrainingSession(Base):
     feedback = Column(JSON)
     started_at = Column(TIMESTAMP, server_default=func.now())
     completed_at = Column(TIMESTAMP)
-
+    
     # Relationships
     user = relationship("User", back_populates="training_sessions")
     scenario = relationship("Scenario", back_populates="training_sessions")

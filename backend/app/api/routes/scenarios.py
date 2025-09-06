@@ -1,12 +1,14 @@
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+import logging
 
 from app.api.deps import get_db, get_current_user
 from app.api.schemas import ScenarioCreate, ScenarioUpdate, ScenarioResponse
 from app.database.models import Scenario, User
 
 router = APIRouter()
+logger = logging.getLogger("uvicorn.error")
 
 @router.get("/", response_model=List[ScenarioResponse])
 def get_scenarios(
@@ -15,7 +17,10 @@ def get_scenarios(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    scenarios = db.query(Scenario).filter(Scenario.status == "active").offset(skip).limit(limit).all()
+    scenarios = db.query(Scenario).offset(skip).limit(limit).all()
+    # DEBUG: логируем имена сценариев
+    names = [s.name for s in scenarios]
+    logger.debug(f"Пользователь {current_user.email} видит сценарии: {names}")
     return scenarios
 
 @router.get("/{scenario_id}", response_model=ScenarioResponse)
@@ -24,7 +29,9 @@ def get_scenario(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    scenario = db.query(Scenario).filter(Scenario.id == scenario_id, Scenario.is_active == True).first()
+    scenario = db.query(Scenario).filter(
+        Scenario.id == scenario_id, 
+    ).first()
     if not scenario:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -40,11 +47,10 @@ def create_scenario(
 ):
     new_scenario = Scenario(
         name=scenario.name,
+        title=scenario.name,  # Используем name для title
+        scenario_type="custom",
         description=scenario.description,
-        content=scenario.content,
-        difficulty=scenario.difficulty,
-        category=scenario.category,
-        creator_id=current_user.id
+        # status="active"
     )
     db.add(new_scenario)
     db.commit()
@@ -64,17 +70,11 @@ def update_scenario(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Scenario not found"
         )
-
-    # Проверяем права доступа
-    if scenario.creator_id != current_user.id and current_user.role != "admin":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not enough permissions"
-        )
-
+    
+    # Обновляем только переданные поля
     for field, value in scenario_update.dict(exclude_unset=True).items():
         setattr(scenario, field, value)
-
+    
     db.commit()
     db.refresh(scenario)
     return scenario
@@ -91,14 +91,6 @@ def delete_scenario(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Scenario not found"
         )
-
-    # Проверяем права доступа
-    if scenario.creator_id != current_user.id and current_user.role != "admin":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not enough permissions"
-        )
-
-    scenario.is_active = False
+    
     db.commit()
     return {"message": "Scenario deleted successfully"}

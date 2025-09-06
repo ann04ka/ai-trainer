@@ -1,0 +1,996 @@
+postgres | 2025-09-06 18:13:43.970 | 
+postgres | 2025-09-06 18:13:43.970 | PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres | 2025-09-06 18:13:43.970 | 
+postgres | 2025-09-06 18:13:43.991 | 2025-09-06 15:13:43.991 UTC [1] LOG:  starting PostgreSQL 15.14 (Debian 15.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+postgres | 2025-09-06 18:13:43.991 | 2025-09-06 15:13:43.991 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres | 2025-09-06 18:13:43.991 | 2025-09-06 15:13:43.991 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres | 2025-09-06 18:13:43.995 | 2025-09-06 15:13:43.995 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres | 2025-09-06 18:13:44.000 | 2025-09-06 15:13:44.000 UTC [29] LOG:  database system was shut down at 2025-09-06 14:49:19 UTC
+postgres | 2025-09-06 18:13:44.006 | 2025-09-06 15:13:44.006 UTC [1] LOG:  database system is ready to accept connections
+frontend | 2025-09-06 18:13:44.520 | 
+frontend | 2025-09-06 18:13:44.520 | > ai-trainer-frontend@0.1.0 start
+frontend | 2025-09-06 18:13:44.520 | > react-scripts start
+frontend | 2025-09-06 18:13:44.520 | 
+backend  | 2025-09-06 18:13:44.933 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:13:44.933 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:13:44.933 |   warnings.warn(message, UserWarning)
+backend  | 2025-09-06 18:13:45.064 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:13:45.064 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:13:45.087 | 2025-09-06 15:13:45.087 UTC [34] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:13:45.087 | 2025-09-06 15:13:45.087 UTC [34] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:13:45.087 | 2025-09-06 15:13:45.087 UTC [34] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:13:45.087 | 	FROM scenarios 
+postgres | 2025-09-06 18:13:45.087 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:13:45.087 | 	 LIMIT 1
+backend  | 2025-09-06 18:13:45.093 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:45.093 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:45.093 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:45.093 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:45.093 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:45.093 |                                                              ^
+backend  | 2025-09-06 18:13:45.093 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:45.093 | 
+backend  | 2025-09-06 18:13:45.093 | 
+backend  | 2025-09-06 18:13:45.093 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:13:45.093 | 
+backend  | 2025-09-06 18:13:45.093 | Traceback (most recent call last):
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:13:45.093 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:13:45.093 |     await self._router.startup()
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:13:45.093 |     handler()
+backend  | 2025-09-06 18:13:45.093 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:13:45.093 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:13:45.093 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:13:45.093 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:13:45.093 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:13:45.093 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:13:45.093 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:13:45.093 |     return self._execute_internal(
+backend  | 2025-09-06 18:13:45.093 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:13:45.093 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:13:45.093 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:13:45.093 |     result = conn.execute(
+backend  | 2025-09-06 18:13:45.093 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:13:45.093 |     return meth(
+backend  | 2025-09-06 18:13:45.093 |            ^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:13:45.093 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:13:45.093 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:13:45.093 |     ret = self._execute_context(
+backend  | 2025-09-06 18:13:45.093 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:13:45.093 |     return self._exec_single_context(
+backend  | 2025-09-06 18:13:45.093 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:13:45.093 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:13:45.093 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:45.093 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:45.093 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:45.093 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:45.093 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:45.093 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:45.093 |                                                              ^
+backend  | 2025-09-06 18:13:45.093 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:45.093 | 
+backend  | 2025-09-06 18:13:45.093 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:13:45.093 | FROM scenarios 
+backend  | 2025-09-06 18:13:45.093 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:13:45.093 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:13:45.093 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:13:45.093 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:13:45.093 | 
+backend  | 2025-09-06 18:13:45.093 | ERROR:    Application startup failed. Exiting.
+frontend | 2025-09-06 18:13:45.996 | (node:25) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+frontend | 2025-09-06 18:13:45.996 | (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend | 2025-09-06 18:13:45.996 | (node:25) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+backend  | 2025-09-06 18:13:46.392 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:13:46.392 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:13:46.392 |   warnings.warn(message, UserWarning)
+frontend | 2025-09-06 18:13:46.395 | Starting the development server...
+frontend | 2025-09-06 18:13:46.395 | 
+backend  | 2025-09-06 18:13:46.502 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:13:46.502 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:13:46.518 | 2025-09-06 15:13:46.518 UTC [36] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:13:46.518 | 2025-09-06 15:13:46.518 UTC [36] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:13:46.518 | 2025-09-06 15:13:46.518 UTC [36] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:13:46.518 | 	FROM scenarios 
+postgres | 2025-09-06 18:13:46.518 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:13:46.518 | 	 LIMIT 1
+backend  | 2025-09-06 18:13:46.528 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:46.528 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:46.528 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:46.528 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:46.528 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:46.528 |                                                              ^
+backend  | 2025-09-06 18:13:46.528 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:46.528 | 
+backend  | 2025-09-06 18:13:46.528 | 
+backend  | 2025-09-06 18:13:46.528 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:13:46.528 | 
+backend  | 2025-09-06 18:13:46.528 | Traceback (most recent call last):
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:13:46.528 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:13:46.528 |     await self._router.startup()
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:13:46.528 |     handler()
+backend  | 2025-09-06 18:13:46.528 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:13:46.528 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:13:46.528 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:13:46.528 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:13:46.528 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:13:46.528 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:13:46.528 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:13:46.528 |     return self._execute_internal(
+backend  | 2025-09-06 18:13:46.528 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:13:46.528 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:13:46.528 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:13:46.528 |     result = conn.execute(
+backend  | 2025-09-06 18:13:46.528 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:13:46.528 |     return meth(
+backend  | 2025-09-06 18:13:46.528 |            ^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:13:46.528 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:13:46.528 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:13:46.528 |     ret = self._execute_context(
+backend  | 2025-09-06 18:13:46.528 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:13:46.528 |     return self._exec_single_context(
+backend  | 2025-09-06 18:13:46.528 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:13:46.528 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:13:46.528 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:46.528 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:46.528 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:46.528 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:46.528 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:46.528 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:46.528 |                                                              ^
+backend  | 2025-09-06 18:13:46.528 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:46.528 | 
+backend  | 2025-09-06 18:13:46.528 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:13:46.528 | FROM scenarios 
+backend  | 2025-09-06 18:13:46.528 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:13:46.528 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:13:46.528 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:13:46.528 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:13:46.528 | 
+backend  | 2025-09-06 18:13:46.528 | ERROR:    Application startup failed. Exiting.
+backend  | 2025-09-06 18:13:47.901 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:13:47.901 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:13:47.901 |   warnings.warn(message, UserWarning)
+backend  | 2025-09-06 18:13:48.004 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:13:48.004 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:13:48.020 | 2025-09-06 15:13:48.020 UTC [38] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:13:48.020 | 2025-09-06 15:13:48.020 UTC [38] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:13:48.020 | 2025-09-06 15:13:48.020 UTC [38] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:13:48.020 | 	FROM scenarios 
+postgres | 2025-09-06 18:13:48.020 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:13:48.020 | 	 LIMIT 1
+backend  | 2025-09-06 18:13:48.026 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:48.026 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:48.026 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:48.026 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:48.026 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:48.026 |                                                              ^
+backend  | 2025-09-06 18:13:48.026 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:48.026 | 
+backend  | 2025-09-06 18:13:48.026 | 
+backend  | 2025-09-06 18:13:48.026 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:13:48.026 | 
+backend  | 2025-09-06 18:13:48.026 | Traceback (most recent call last):
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:13:48.026 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:13:48.026 |     await self._router.startup()
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:13:48.026 |     handler()
+backend  | 2025-09-06 18:13:48.026 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:13:48.026 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:13:48.026 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:13:48.026 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:13:48.026 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:13:48.026 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:13:48.026 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:13:48.026 |     return self._execute_internal(
+backend  | 2025-09-06 18:13:48.026 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:13:48.026 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:13:48.026 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:13:48.026 |     result = conn.execute(
+backend  | 2025-09-06 18:13:48.026 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:13:48.026 |     return meth(
+backend  | 2025-09-06 18:13:48.026 |            ^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:13:48.026 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:13:48.026 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:13:48.026 |     ret = self._execute_context(
+backend  | 2025-09-06 18:13:48.026 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:13:48.026 |     return self._exec_single_context(
+backend  | 2025-09-06 18:13:48.026 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:13:48.026 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:13:48.026 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:48.026 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:48.026 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:48.026 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:48.026 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:48.026 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:48.026 |                                                              ^
+backend  | 2025-09-06 18:13:48.026 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:48.026 | 
+backend  | 2025-09-06 18:13:48.026 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:13:48.026 | FROM scenarios 
+backend  | 2025-09-06 18:13:48.026 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:13:48.026 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:13:48.026 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:13:48.026 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:13:48.026 | 
+backend  | 2025-09-06 18:13:48.026 | ERROR:    Application startup failed. Exiting.
+backend  | 2025-09-06 18:13:49.526 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:13:49.526 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:13:49.526 |   warnings.warn(message, UserWarning)
+backend  | 2025-09-06 18:13:49.629 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:13:49.629 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:13:49.646 | 2025-09-06 15:13:49.645 UTC [40] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:13:49.646 | 2025-09-06 15:13:49.645 UTC [40] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:13:49.646 | 2025-09-06 15:13:49.645 UTC [40] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:13:49.646 | 	FROM scenarios 
+postgres | 2025-09-06 18:13:49.646 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:13:49.646 | 	 LIMIT 1
+backend  | 2025-09-06 18:13:49.651 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:49.651 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:49.651 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:49.651 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:49.651 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:49.651 |                                                              ^
+backend  | 2025-09-06 18:13:49.651 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:49.651 | 
+backend  | 2025-09-06 18:13:49.651 | 
+backend  | 2025-09-06 18:13:49.651 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:13:49.651 | 
+backend  | 2025-09-06 18:13:49.651 | Traceback (most recent call last):
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:13:49.651 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:13:49.651 |     await self._router.startup()
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:13:49.651 |     handler()
+backend  | 2025-09-06 18:13:49.651 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:13:49.651 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:13:49.651 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:13:49.651 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:13:49.651 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:13:49.651 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:13:49.651 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:13:49.651 |     return self._execute_internal(
+backend  | 2025-09-06 18:13:49.651 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:13:49.651 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:13:49.651 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:13:49.651 |     result = conn.execute(
+backend  | 2025-09-06 18:13:49.651 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:13:49.651 |     return meth(
+backend  | 2025-09-06 18:13:49.651 |            ^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:13:49.651 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:13:49.651 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:13:49.651 |     ret = self._execute_context(
+backend  | 2025-09-06 18:13:49.651 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:13:49.651 |     return self._exec_single_context(
+backend  | 2025-09-06 18:13:49.651 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:13:49.651 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:13:49.651 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:49.651 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:49.651 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:49.651 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:49.651 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:49.651 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:49.651 |                                                              ^
+backend  | 2025-09-06 18:13:49.651 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:49.651 | 
+backend  | 2025-09-06 18:13:49.651 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:13:49.651 | FROM scenarios 
+backend  | 2025-09-06 18:13:49.651 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:13:49.651 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:13:49.651 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:13:49.651 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:13:49.651 | 
+backend  | 2025-09-06 18:13:49.651 | ERROR:    Application startup failed. Exiting.
+langflow | 2025-09-06 18:13:50.080 | 
+langflow | 2025-09-06 18:13:50.232 | 
+langflow | 2025-09-06 18:13:50.383 | 
+langflow | 2025-09-06 18:13:50.533 | 
+langflow | 2025-09-06 18:13:50.684 | 
+langflow | 2025-09-06 18:13:50.835 | 
+langflow | 2025-09-06 18:13:50.944 | 
+langflow | 2025-09-06 18:13:50.944 |                              service - Initializing alembic                     
+langflow | 2025-09-06 18:13:51.155 | 
+langflow | 2025-09-06 18:13:51.155 |                              15:13:51 -                                         
+langflow | 2025-09-06 18:13:51.155 |                              WARNING  -                                         
+langflow | 2025-09-06 18:13:51.155 |                              79e675cb675                                        
+langflow | 2025-09-06 18:13:51.155 |                              2_change_da                                        
+langflow | 2025-09-06 18:13:51.155 |                              tetime_type                                        
+langflow | 2025-09-06 18:13:51.155 |                               - Column                                          
+langflow | 2025-09-06 18:13:51.155 |                              'created_at                                        
+langflow | 2025-09-06 18:13:51.155 |                              ' has type                                         
+langflow | 2025-09-06 18:13:51.155 |                              DATETIME in                                        
+langflow | 2025-09-06 18:13:51.155 |                              table                                              
+langflow | 2025-09-06 18:13:51.155 |                              'apikey'                                           
+langflow | 2025-09-06 18:13:51.158 |                     WARNING  2025-09-06  79e675cb6752_change_datetime_type.py:61
+langflow | 2025-09-06 18:13:51.158 |                              15:13:51 -                                         
+langflow | 2025-09-06 18:13:51.158 |                              WARNING  -                                         
+langflow | 2025-09-06 18:13:51.158 |                              79e675cb675                                        
+langflow | 2025-09-06 18:13:51.158 |                              2_change_da                                        
+langflow | 2025-09-06 18:13:51.158 |                              tetime_type                                        
+langflow | 2025-09-06 18:13:51.158 |                               - Column                                          
+langflow | 2025-09-06 18:13:51.158 |                              'created_at                                        
+langflow | 2025-09-06 18:13:51.158 |                              ' has type                                         
+langflow | 2025-09-06 18:13:51.158 |                              DATETIME in                                        
+langflow | 2025-09-06 18:13:51.158 |                              table                                              
+langflow | 2025-09-06 18:13:51.158 |                              'variable'                                         
+langflow | 2025-09-06 18:13:51.160 |                     WARNING  2025-09-06  79e675cb6752_change_datetime_type.py:73
+langflow | 2025-09-06 18:13:51.160 |                              15:13:51 -                                         
+langflow | 2025-09-06 18:13:51.160 |                              WARNING  -                                         
+langflow | 2025-09-06 18:13:51.160 |                              79e675cb675                                        
+langflow | 2025-09-06 18:13:51.160 |                              2_change_da                                        
+langflow | 2025-09-06 18:13:51.160 |                              tetime_type                                        
+langflow | 2025-09-06 18:13:51.160 |                               - Column                                          
+langflow | 2025-09-06 18:13:51.160 |                              'updated_at                                        
+langflow | 2025-09-06 18:13:51.160 |                              ' has type                                         
+langflow | 2025-09-06 18:13:51.160 |                              DATETIME in                                        
+langflow | 2025-09-06 18:13:51.160 |                              table                                              
+langflow | 2025-09-06 18:13:51.160 |                              'variable'                                         
+langflow | 2025-09-06 18:13:51.164 |                     WARNING  2025-09-06  4e5980a44eaa_fix_date_times_again.py:44
+langflow | 2025-09-06 18:13:51.164 |                              15:13:51 -                                         
+langflow | 2025-09-06 18:13:51.164 |                              WARNING  -                                         
+langflow | 2025-09-06 18:13:51.164 |                              4e5980a44ea                                        
+langflow | 2025-09-06 18:13:51.164 |                              a_fix_date_                                        
+langflow | 2025-09-06 18:13:51.164 |                              times_again                                        
+langflow | 2025-09-06 18:13:51.164 |                               - Column                                          
+langflow | 2025-09-06 18:13:51.164 |                              'created_at                                        
+langflow | 2025-09-06 18:13:51.164 |                              ' has type                                         
+langflow | 2025-09-06 18:13:51.164 |                              DATETIME in                                        
+langflow | 2025-09-06 18:13:51.164 |                              table                                              
+langflow | 2025-09-06 18:13:51.164 |                              'apikey'                                           
+langflow | 2025-09-06 18:13:51.166 |                     WARNING  2025-09-06  4e5980a44eaa_fix_date_times_again.py:61
+langflow | 2025-09-06 18:13:51.166 |                              15:13:51 -                                         
+langflow | 2025-09-06 18:13:51.166 |                              WARNING  -                                         
+langflow | 2025-09-06 18:13:51.166 |                              4e5980a44ea                                        
+langflow | 2025-09-06 18:13:51.166 |                              a_fix_date_                                        
+langflow | 2025-09-06 18:13:51.166 |                              times_again                                        
+langflow | 2025-09-06 18:13:51.166 |                               - Column                                          
+langflow | 2025-09-06 18:13:51.166 |                              'created_at                                        
+langflow | 2025-09-06 18:13:51.166 |                              ' has type                                         
+langflow | 2025-09-06 18:13:51.166 |                              DATETIME in                                        
+langflow | 2025-09-06 18:13:51.166 |                              table                                              
+langflow | 2025-09-06 18:13:51.166 |                              'variable'                                         
+langflow | 2025-09-06 18:13:51.167 |                     WARNING  2025-09-06  4e5980a44eaa_fix_date_times_again.py:73
+langflow | 2025-09-06 18:13:51.167 |                              15:13:51 -                                         
+langflow | 2025-09-06 18:13:51.168 |                              WARNING  -                                         
+langflow | 2025-09-06 18:13:51.168 |                              4e5980a44ea                                        
+langflow | 2025-09-06 18:13:51.168 |                              a_fix_date_                                        
+langflow | 2025-09-06 18:13:51.168 |                              times_again                                        
+langflow | 2025-09-06 18:13:51.168 |                               - Column                                          
+langflow | 2025-09-06 18:13:51.168 |                              'updated_at                                        
+langflow | 2025-09-06 18:13:51.168 |                              ' has type                                         
+langflow | 2025-09-06 18:13:51.168 |                              DATETIME in                                        
+langflow | 2025-09-06 18:13:51.168 |                              table                                              
+langflow | 2025-09-06 18:13:51.168 |                              'variable'                                         
+frontend | 2025-09-06 18:13:51.297 | Failed to compile.
+frontend | 2025-09-06 18:13:51.297 | 
+frontend | 2025-09-06 18:13:51.297 | [eslint] 
+frontend | 2025-09-06 18:13:51.297 | src/App.js
+frontend | 2025-09-06 18:13:51.298 |   Line 83:20:  'LoginForm' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.298 | 
+frontend | 2025-09-06 18:13:51.298 | src/components/user/TrainingInterface.js
+frontend | 2025-09-06 18:13:51.298 |   Line 173:14:  'Link' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.298 |   Line 176:14:  'Link' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.298 | 
+frontend | 2025-09-06 18:13:51.298 | Search for the keywords to learn more about each error.
+frontend | 2025-09-06 18:13:51.306 | ERROR in [eslint] 
+frontend | 2025-09-06 18:13:51.306 | src/App.js
+frontend | 2025-09-06 18:13:51.306 |   Line 83:20:  'LoginForm' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.306 | 
+frontend | 2025-09-06 18:13:51.306 | src/components/user/TrainingInterface.js
+frontend | 2025-09-06 18:13:51.306 |   Line 173:14:  'Link' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.306 |   Line 176:14:  'Link' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.306 | 
+frontend | 2025-09-06 18:13:51.306 | Search for the keywords to learn more about each error.
+frontend | 2025-09-06 18:13:51.306 | 
+frontend | 2025-09-06 18:13:51.306 | webpack compiled with 1 error
+frontend | 2025-09-06 18:13:51.361 | Compiling...
+backend  | 2025-09-06 18:13:51.499 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:13:51.499 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:13:51.499 |   warnings.warn(message, UserWarning)
+frontend | 2025-09-06 18:13:51.511 | Failed to compile.
+frontend | 2025-09-06 18:13:51.511 | 
+frontend | 2025-09-06 18:13:51.511 | [eslint] 
+frontend | 2025-09-06 18:13:51.511 | src/App.js
+frontend | 2025-09-06 18:13:51.511 |   Line 83:20:  'LoginForm' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.511 | 
+frontend | 2025-09-06 18:13:51.511 | src/components/user/TrainingInterface.js
+frontend | 2025-09-06 18:13:51.511 |   Line 173:14:  'Link' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.511 |   Line 176:14:  'Link' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.511 | 
+frontend | 2025-09-06 18:13:51.511 | Search for the keywords to learn more about each error.
+frontend | 2025-09-06 18:13:51.513 | ERROR in [eslint] 
+frontend | 2025-09-06 18:13:51.513 | src/App.js
+frontend | 2025-09-06 18:13:51.513 |   Line 83:20:  'LoginForm' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.513 | 
+frontend | 2025-09-06 18:13:51.513 | src/components/user/TrainingInterface.js
+frontend | 2025-09-06 18:13:51.513 |   Line 173:14:  'Link' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.513 |   Line 176:14:  'Link' is not defined  react/jsx-no-undef
+frontend | 2025-09-06 18:13:51.513 | 
+frontend | 2025-09-06 18:13:51.513 | Search for the keywords to learn more about each error.
+frontend | 2025-09-06 18:13:51.513 | 
+frontend | 2025-09-06 18:13:51.513 | webpack compiled with 1 error
+backend  | 2025-09-06 18:13:51.598 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:13:51.598 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:13:51.613 | 2025-09-06 15:13:51.613 UTC [42] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:13:51.613 | 2025-09-06 15:13:51.613 UTC [42] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:13:51.613 | 2025-09-06 15:13:51.613 UTC [42] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:13:51.613 | 	FROM scenarios 
+postgres | 2025-09-06 18:13:51.613 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:13:51.613 | 	 LIMIT 1
+backend  | 2025-09-06 18:13:51.618 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:13:51.618 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:51.618 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:51.618 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:51.618 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:51.618 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:51.618 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:51.618 |                                                              ^
+backend  | 2025-09-06 18:13:51.618 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:51.618 | 
+backend  | 2025-09-06 18:13:51.618 | 
+backend  | 2025-09-06 18:13:51.618 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:13:51.618 | 
+backend  | 2025-09-06 18:13:51.618 | Traceback (most recent call last):
+backend  | 2025-09-06 18:13:51.618 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:13:51.618 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:13:51.618 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:13:51.619 |     await self._router.startup()
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:13:51.619 |     handler()
+backend  | 2025-09-06 18:13:51.619 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:13:51.619 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:13:51.619 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:13:51.619 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:13:51.619 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:13:51.619 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:13:51.619 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:13:51.619 |     return self._execute_internal(
+backend  | 2025-09-06 18:13:51.619 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:13:51.619 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:13:51.619 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:13:51.619 |     result = conn.execute(
+backend  | 2025-09-06 18:13:51.619 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:13:51.619 |     return meth(
+backend  | 2025-09-06 18:13:51.619 |            ^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:13:51.619 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:13:51.619 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:13:51.619 |     ret = self._execute_context(
+backend  | 2025-09-06 18:13:51.619 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:13:51.619 |     return self._exec_single_context(
+backend  | 2025-09-06 18:13:51.619 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:13:51.619 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:13:51.619 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:51.619 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:51.619 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:51.619 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:51.619 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:51.619 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:51.619 |                                                              ^
+backend  | 2025-09-06 18:13:51.619 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:51.619 | 
+backend  | 2025-09-06 18:13:51.619 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:13:51.619 | FROM scenarios 
+backend  | 2025-09-06 18:13:51.619 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:13:51.619 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:13:51.619 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:13:51.619 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:13:51.619 | 
+backend  | 2025-09-06 18:13:51.619 | ERROR:    Application startup failed. Exiting.
+backend  | 2025-09-06 18:13:54.199 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:13:54.199 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:13:54.199 |   warnings.warn(message, UserWarning)
+backend  | 2025-09-06 18:13:54.301 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:13:54.301 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:13:54.317 | 2025-09-06 15:13:54.317 UTC [44] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:13:54.317 | 2025-09-06 15:13:54.317 UTC [44] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:13:54.317 | 2025-09-06 15:13:54.317 UTC [44] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:13:54.317 | 	FROM scenarios 
+postgres | 2025-09-06 18:13:54.317 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:13:54.317 | 	 LIMIT 1
+backend  | 2025-09-06 18:13:54.324 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:54.324 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:54.324 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:54.324 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:54.324 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:54.324 |                                                              ^
+backend  | 2025-09-06 18:13:54.324 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:54.324 | 
+backend  | 2025-09-06 18:13:54.324 | 
+backend  | 2025-09-06 18:13:54.324 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:13:54.324 | 
+backend  | 2025-09-06 18:13:54.324 | Traceback (most recent call last):
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:13:54.324 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:13:54.324 |     await self._router.startup()
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:13:54.324 |     handler()
+backend  | 2025-09-06 18:13:54.324 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:13:54.324 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:13:54.324 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:13:54.324 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:13:54.324 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:13:54.324 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:13:54.324 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:13:54.324 |     return self._execute_internal(
+backend  | 2025-09-06 18:13:54.324 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:13:54.324 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:13:54.324 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:13:54.324 |     result = conn.execute(
+backend  | 2025-09-06 18:13:54.324 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:13:54.324 |     return meth(
+backend  | 2025-09-06 18:13:54.324 |            ^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:13:54.324 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:13:54.324 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:13:54.324 |     ret = self._execute_context(
+backend  | 2025-09-06 18:13:54.324 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:13:54.324 |     return self._exec_single_context(
+backend  | 2025-09-06 18:13:54.324 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:13:54.324 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:13:54.324 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:54.324 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:54.324 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:54.324 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:54.324 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:54.324 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:54.324 |                                                              ^
+backend  | 2025-09-06 18:13:54.324 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:54.324 | 
+backend  | 2025-09-06 18:13:54.324 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:13:54.324 | FROM scenarios 
+backend  | 2025-09-06 18:13:54.324 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:13:54.324 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:13:54.324 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:13:54.324 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:13:54.324 | 
+backend  | 2025-09-06 18:13:54.324 | ERROR:    Application startup failed. Exiting.
+backend  | 2025-09-06 18:13:58.466 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:13:58.466 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:13:58.466 |   warnings.warn(message, UserWarning)
+backend  | 2025-09-06 18:13:58.564 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:13:58.564 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:13:58.580 | 2025-09-06 15:13:58.580 UTC [46] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:13:58.580 | 2025-09-06 15:13:58.580 UTC [46] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:13:58.580 | 2025-09-06 15:13:58.580 UTC [46] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:13:58.580 | 	FROM scenarios 
+postgres | 2025-09-06 18:13:58.580 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:13:58.580 | 	 LIMIT 1
+backend  | 2025-09-06 18:13:58.586 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:58.586 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:58.586 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:58.586 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:58.586 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:58.586 |                                                              ^
+backend  | 2025-09-06 18:13:58.586 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:58.586 | 
+backend  | 2025-09-06 18:13:58.586 | 
+backend  | 2025-09-06 18:13:58.586 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:13:58.586 | 
+backend  | 2025-09-06 18:13:58.586 | Traceback (most recent call last):
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:13:58.586 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:13:58.586 |     await self._router.startup()
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:13:58.586 |     handler()
+backend  | 2025-09-06 18:13:58.586 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:13:58.586 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:13:58.586 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:13:58.586 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:13:58.586 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:13:58.586 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:13:58.586 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:13:58.586 |     return self._execute_internal(
+backend  | 2025-09-06 18:13:58.586 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:13:58.586 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:13:58.586 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:13:58.586 |     result = conn.execute(
+backend  | 2025-09-06 18:13:58.586 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:13:58.586 |     return meth(
+backend  | 2025-09-06 18:13:58.586 |            ^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:13:58.586 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:13:58.586 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:13:58.586 |     ret = self._execute_context(
+backend  | 2025-09-06 18:13:58.586 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:13:58.586 |     return self._exec_single_context(
+backend  | 2025-09-06 18:13:58.586 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:13:58.586 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:13:58.586 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:13:58.586 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:13:58.586 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:13:58.586 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:13:58.586 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:13:58.586 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:13:58.586 |                                                              ^
+backend  | 2025-09-06 18:13:58.586 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:13:58.586 | 
+backend  | 2025-09-06 18:13:58.586 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:13:58.586 | FROM scenarios 
+backend  | 2025-09-06 18:13:58.586 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:13:58.586 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:13:58.586 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:13:58.586 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:13:58.586 | 
+backend  | 2025-09-06 18:13:58.586 | ERROR:    Application startup failed. Exiting.
+langflow | 2025-09-06 18:14:03.000 | 
+langflow | 2025-09-06 18:14:03.309 | 
+langflow | 2025-09-06 18:14:03.312 | ╭─────────────────────────────────────────────────────────────────────────╮
+langflow | 2025-09-06 18:14:03.313 | │                                                                         │
+langflow | 2025-09-06 18:14:03.313 | │  Welcome to Langflow                                                    │
+langflow | 2025-09-06 18:14:03.313 | │                                                                         │
+langflow | 2025-09-06 18:14:03.313 | │  🌟 GitHub: Star for updates → https://github.com/langflow-ai/langflow  │
+langflow | 2025-09-06 18:14:03.313 | │  💬 Discord: Join for support → https://discord.com/invite/EqksyE2EX9   │
+langflow | 2025-09-06 18:14:03.313 | │                                                                         │
+langflow | 2025-09-06 18:14:03.313 | │  We collect anonymous usage data to improve Langflow.                   │
+langflow | 2025-09-06 18:14:03.313 | │  To opt out, set: DO_NOT_TRACK=true in your environment.                │
+langflow | 2025-09-06 18:14:03.313 | │                                                                         │
+langflow | 2025-09-06 18:14:03.313 | │  🟢 Open Langflow → http://localhost:7860                               │
+langflow | 2025-09-06 18:14:03.313 | │                                                                         │
+langflow | 2025-09-06 18:14:03.313 | ╰─────────────────────────────────────────────────────────────────────────╯
+backend  | 2025-09-06 18:14:05.919 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:14:05.919 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:14:05.919 |   warnings.warn(message, UserWarning)
+backend  | 2025-09-06 18:14:06.007 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:14:06.007 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:14:06.022 | 2025-09-06 15:14:06.022 UTC [48] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:14:06.022 | 2025-09-06 15:14:06.022 UTC [48] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:14:06.022 | 2025-09-06 15:14:06.022 UTC [48] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:14:06.022 | 	FROM scenarios 
+postgres | 2025-09-06 18:14:06.022 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:14:06.022 | 	 LIMIT 1
+backend  | 2025-09-06 18:14:06.028 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:14:06.028 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:14:06.028 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:14:06.028 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:14:06.028 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:14:06.028 |                                                              ^
+backend  | 2025-09-06 18:14:06.028 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:14:06.028 | 
+backend  | 2025-09-06 18:14:06.028 | 
+backend  | 2025-09-06 18:14:06.028 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:14:06.028 | 
+backend  | 2025-09-06 18:14:06.028 | Traceback (most recent call last):
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:14:06.028 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:14:06.028 |     await self._router.startup()
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:14:06.028 |     handler()
+backend  | 2025-09-06 18:14:06.028 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:14:06.028 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:14:06.028 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:14:06.028 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:14:06.028 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:14:06.028 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:14:06.028 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:14:06.028 |     return self._execute_internal(
+backend  | 2025-09-06 18:14:06.028 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:14:06.028 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:14:06.028 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:14:06.028 |     result = conn.execute(
+backend  | 2025-09-06 18:14:06.028 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:14:06.028 |     return meth(
+backend  | 2025-09-06 18:14:06.028 |            ^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:14:06.028 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:14:06.028 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:14:06.028 |     ret = self._execute_context(
+backend  | 2025-09-06 18:14:06.028 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:14:06.028 |     return self._exec_single_context(
+backend  | 2025-09-06 18:14:06.028 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:14:06.028 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:14:06.028 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:14:06.028 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:14:06.028 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:14:06.028 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:14:06.028 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:14:06.028 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:14:06.028 |                                                              ^
+backend  | 2025-09-06 18:14:06.028 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:14:06.028 | 
+backend  | 2025-09-06 18:14:06.028 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:14:06.028 | FROM scenarios 
+backend  | 2025-09-06 18:14:06.028 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:14:06.028 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:14:06.028 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:14:06.028 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:14:06.028 | 
+backend  | 2025-09-06 18:14:06.028 | ERROR:    Application startup failed. Exiting.
+backend  | 2025-09-06 18:14:19.811 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:14:19.811 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:14:19.811 |   warnings.warn(message, UserWarning)
+backend  | 2025-09-06 18:14:19.905 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:14:19.905 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:14:19.921 | 2025-09-06 15:14:19.921 UTC [50] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:14:19.921 | 2025-09-06 15:14:19.921 UTC [50] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:14:19.921 | 2025-09-06 15:14:19.921 UTC [50] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:14:19.921 | 	FROM scenarios 
+postgres | 2025-09-06 18:14:19.921 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:14:19.921 | 	 LIMIT 1
+backend  | 2025-09-06 18:14:19.927 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:14:19.927 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:14:19.927 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:14:19.927 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:14:19.927 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:14:19.927 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:14:19.927 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:14:19.927 |                                                              ^
+backend  | 2025-09-06 18:14:19.927 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:14:19.927 | 
+backend  | 2025-09-06 18:14:19.927 | 
+backend  | 2025-09-06 18:14:19.927 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:14:19.927 | 
+backend  | 2025-09-06 18:14:19.927 | Traceback (most recent call last):
+backend  | 2025-09-06 18:14:19.927 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:14:19.928 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:14:19.928 |     await self._router.startup()
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:14:19.928 |     handler()
+backend  | 2025-09-06 18:14:19.928 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:14:19.928 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:14:19.928 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:14:19.928 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:14:19.928 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:14:19.928 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:14:19.928 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:14:19.928 |     return self._execute_internal(
+backend  | 2025-09-06 18:14:19.928 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:14:19.928 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:14:19.928 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:14:19.928 |     result = conn.execute(
+backend  | 2025-09-06 18:14:19.928 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:14:19.928 |     return meth(
+backend  | 2025-09-06 18:14:19.928 |            ^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:14:19.928 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:14:19.928 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:14:19.928 |     ret = self._execute_context(
+backend  | 2025-09-06 18:14:19.928 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:14:19.928 |     return self._exec_single_context(
+backend  | 2025-09-06 18:14:19.928 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:14:19.928 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:14:19.928 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:14:19.928 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:14:19.928 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:14:19.928 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:14:19.928 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:14:19.928 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:14:19.928 |                                                              ^
+backend  | 2025-09-06 18:14:19.928 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:14:19.928 | 
+backend  | 2025-09-06 18:14:19.928 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:14:19.928 | FROM scenarios 
+backend  | 2025-09-06 18:14:19.928 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:14:19.928 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:14:19.928 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:14:19.928 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:14:19.928 | 
+backend  | 2025-09-06 18:14:19.928 | ERROR:    Application startup failed. Exiting.
+frontend | 2025-09-06 18:14:36.007 | Proxy error: Could not proxy request /favicon.ico from localhost:3000 to http://localhost:8000.
+frontend | 2025-09-06 18:14:36.007 | See https://nodejs.org/api/errors.html#errors_common_system_errors for more information (ECONNREFUSED).
+frontend | 2025-09-06 18:14:36.007 | 
+backend  | 2025-09-06 18:14:46.442 | /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:318: UserWarning: Valid config keys have changed in V2:
+backend  | 2025-09-06 18:14:46.442 | * 'orm_mode' has been renamed to 'from_attributes'
+backend  | 2025-09-06 18:14:46.442 |   warnings.warn(message, UserWarning)
+backend  | 2025-09-06 18:14:46.525 | INFO:     Started server process [1]
+backend  | 2025-09-06 18:14:46.525 | INFO:     Waiting for application startup.
+postgres | 2025-09-06 18:14:46.542 | 2025-09-06 15:14:46.542 UTC [53] ERROR:  column scenarios.created_by does not exist at character 558
+postgres | 2025-09-06 18:14:46.542 | 2025-09-06 15:14:46.542 UTC [53] HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+postgres | 2025-09-06 18:14:46.542 | 2025-09-06 15:14:46.542 UTC [53] STATEMENT:  SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+postgres | 2025-09-06 18:14:46.542 | 	FROM scenarios 
+postgres | 2025-09-06 18:14:46.542 | 	WHERE scenarios.name = 'Работа с недовольным клиентом' 
+postgres | 2025-09-06 18:14:46.542 | 	 LIMIT 1
+backend  | 2025-09-06 18:14:46.547 | ERROR:    Traceback (most recent call last):
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:14:46.547 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:14:46.547 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:14:46.547 | psycopg2.errors.UndefinedColumn: column scenarios.created_by does not exist
+backend  | 2025-09-06 18:14:46.547 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:14:46.547 |                                                              ^
+backend  | 2025-09-06 18:14:46.547 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:14:46.547 | 
+backend  | 2025-09-06 18:14:46.547 | 
+backend  | 2025-09-06 18:14:46.547 | The above exception was the direct cause of the following exception:
+backend  | 2025-09-06 18:14:46.547 | 
+backend  | 2025-09-06 18:14:46.547 | Traceback (most recent call last):
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+backend  | 2025-09-06 18:14:46.547 |     async with self.lifespan_context(app) as maybe_state:
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 566, in __aenter__
+backend  | 2025-09-06 18:14:46.547 |     await self._router.startup()
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 656, in startup
+backend  | 2025-09-06 18:14:46.547 |     handler()
+backend  | 2025-09-06 18:14:46.547 |   File "/app/app/main.py", line 79, in create_initial_scenarios
+backend  | 2025-09-06 18:14:46.547 |     exists = db.query(Scenario).filter(Scenario.name == sc["name"]).first()
+backend  | 2025-09-06 18:14:46.547 |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2748, in first
+backend  | 2025-09-06 18:14:46.547 |     return self.limit(1)._iter().first()  # type: ignore
+backend  | 2025-09-06 18:14:46.547 |            ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2847, in _iter
+backend  | 2025-09-06 18:14:46.547 |     result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+backend  | 2025-09-06 18:14:46.547 |                                                   ^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2308, in execute
+backend  | 2025-09-06 18:14:46.547 |     return self._execute_internal(
+backend  | 2025-09-06 18:14:46.547 |            ^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2190, in _execute_internal
+backend  | 2025-09-06 18:14:46.547 |     result: Result[Any] = compile_state_cls.orm_execute_statement(
+backend  | 2025-09-06 18:14:46.547 |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+backend  | 2025-09-06 18:14:46.547 |     result = conn.execute(
+backend  | 2025-09-06 18:14:46.547 |              ^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+backend  | 2025-09-06 18:14:46.547 |     return meth(
+backend  | 2025-09-06 18:14:46.547 |            ^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+backend  | 2025-09-06 18:14:46.547 |     return connection._execute_clauseelement(
+backend  | 2025-09-06 18:14:46.547 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1639, in _execute_clauseelement
+backend  | 2025-09-06 18:14:46.547 |     ret = self._execute_context(
+backend  | 2025-09-06 18:14:46.547 |           ^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+backend  | 2025-09-06 18:14:46.547 |     return self._exec_single_context(
+backend  | 2025-09-06 18:14:46.547 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+backend  | 2025-09-06 18:14:46.547 |     self._handle_dbapi_exception(
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+backend  | 2025-09-06 18:14:46.547 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+backend  | 2025-09-06 18:14:46.547 |     self.dialect.do_execute(
+backend  | 2025-09-06 18:14:46.547 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+backend  | 2025-09-06 18:14:46.547 |     cursor.execute(statement, parameters)
+backend  | 2025-09-06 18:14:46.547 | sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column scenarios.created_by does not exist
+backend  | 2025-09-06 18:14:46.547 | LINE 1: ..., scenarios.category_id AS scenarios_category_id, scenarios....
+backend  | 2025-09-06 18:14:46.547 |                                                              ^
+backend  | 2025-09-06 18:14:46.548 | HINT:  Perhaps you meant to reference the column "scenarios.created_at".
+backend  | 2025-09-06 18:14:46.548 | 
+backend  | 2025-09-06 18:14:46.548 | [SQL: SELECT scenarios.id AS scenarios_id, scenarios.title AS scenarios_title, scenarios.name AS scenarios_name, scenarios.description AS scenarios_description, scenarios.scenario_type AS scenarios_scenario_type, scenarios.scenarios_type_id AS scenarios_scenarios_type_id, scenarios.difficulty_level AS scenarios_difficulty_level, scenarios.difficulty AS scenarios_difficulty, scenarios.hint AS scenarios_hint, scenarios.priority_level AS scenarios_priority_level, scenarios.tone_type_id AS scenarios_tone_type_id, scenarios.category_id AS scenarios_category_id, scenarios.created_by AS scenarios_created_by, scenarios.created_at AS scenarios_created_at, scenarios.updated_at AS scenarios_updated_at 
+backend  | 2025-09-06 18:14:46.548 | FROM scenarios 
+backend  | 2025-09-06 18:14:46.548 | WHERE scenarios.name = %(name_1)s 
+backend  | 2025-09-06 18:14:46.548 |  LIMIT %(param_1)s]
+backend  | 2025-09-06 18:14:46.548 | [parameters: {'name_1': 'Работа с недовольным клиентом', 'param_1': 1}]
+backend  | 2025-09-06 18:14:46.548 | (Background on this error at: https://sqlalche.me/e/20/f405)
+backend  | 2025-09-06 18:14:46.548 | 
+backend  | 2025-09-06 18:14:46.548 | ERROR:    Application startup failed. Exiting.
+langflow | 2025-09-06 18:15:03.969 | □ Initializing Langflow...
+langflow | 2025-09-06 18:15:03.969 | ✓ Initializing Langflow
+langflow | 2025-09-06 18:15:03.969 | ▢ Checking Environment...
+langflow | 2025-09-06 18:15:03.969 | ✓ Checking Environment
+langflow | 2025-09-06 18:15:03.969 | ▣ Starting Core Services...
+langflow | 2025-09-06 18:15:03.969 | ✓ Starting Core Services
+langflow | 2025-09-06 18:15:03.969 | ■ Connecting Database...
+langflow | 2025-09-06 18:15:03.969 | ✓ Connecting Database
+langflow | 2025-09-06 18:15:03.969 | □ Loading Components...
+langflow | 2025-09-06 18:15:03.969 | ✓ Loading Components
+langflow | 2025-09-06 18:15:03.969 | ▢ Adding Starter Projects...
+langflow | 2025-09-06 18:15:03.969 | ✓ Adding Starter Projects
+langflow | 2025-09-06 18:15:03.969 | ▣ Launching Langflow...[09/06/25 15:13:50] INFO     2025-09-06 15:13:50 - INFO     -     service.py:309
+langflow | 2025-09-06 18:15:03.969 | ■ Launching Langflow...
+langflow | 2025-09-06 18:15:03.969 | ✓ Launching Langflow

@@ -31,7 +31,6 @@ def get_training_session(
         TrainingSession.id == session_id,
         TrainingSession.user_id == current_user.id
     ).first()
-
     if not session:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -48,26 +47,22 @@ def start_training_session(
     # Проверяем существование сценария
     scenario = db.query(Scenario).filter(
         Scenario.id == session_data.scenario_id,
-        Scenario.is_active == True
     ).first()
-
     if not scenario:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Scenario not found"
         )
-
+    
     # Создаем новую сессию тренировки
     new_session = TrainingSession(
         user_id=current_user.id,
         scenario_id=scenario.id,
         status="in_progress"
     )
-
     db.add(new_session)
     db.commit()
     db.refresh(new_session)
-
     return new_session
 
 @router.put("/sessions/{session_id}/complete")
@@ -82,27 +77,24 @@ def complete_training_session(
         TrainingSession.id == session_id,
         TrainingSession.user_id == current_user.id
     ).first()
-
     if not session:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Training session not found"
         )
-
+    
     if session.status == "completed":
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Session already completed"
         )
-
+    
     session.status = "completed"
     session.score = score
     session.feedback = feedback
     session.completed_at = datetime.utcnow()
-
     db.commit()
     db.refresh(session)
-
     return {"message": "Training session completed successfully"}
 
 @router.post("/chat/{session_id}")
@@ -116,23 +108,22 @@ def chat_with_ai(
         TrainingSession.id == session_id,
         TrainingSession.user_id == current_user.id
     ).first()
-
     if not session:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Training session not found"
         )
-
+    
     if session.status != "in_progress":
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Session is not active"
         )
-
+    
     # Здесь можно интегрировать с LangFlow или другим AI провайдером
     # Пока возвращаем простой ответ
     ai_response = f"Это ответ ИИ на сообщение: {message}"
-
+    
     return {
         "message": message,
         "response": ai_response,

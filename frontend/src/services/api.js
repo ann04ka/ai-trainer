@@ -110,6 +110,10 @@ export const scenarioService = {
 
 // Training Service
 export const trainingService = {
+	getMySessions() {
+    return apiService.get('/api/training/sessions');
+  },
+  
   startSession(scenarioId) {
     return apiService.post(
       '/api/training/start',
