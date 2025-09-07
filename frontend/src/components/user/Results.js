@@ -33,16 +33,16 @@ const Results = () => {
 
   return (
     <div className="results-container">
-      <h2>Результаты тренировки</h2>
-      <div>Сценарий: #{session.scenario_id}</div>
-      <div>Оценка: {session.score ?? 'нет оценки'}</div>
-      <div>Начато: {new Date(session.started_at).toLocaleString()}</div>
-      <div>
+      <h2>Результаты тренировки #{sessionId}</h2>
+      <p>Сценарий: #{session.scenario_id}</p>
+      <p>Оценка: {session.score ?? 'нет оценки'}</p>
+      <p>Начато: {new Date(session.started_at).toLocaleString()}</p>
+      <p>
         Завершено:{' '}
         {session.completed_at
           ? new Date(session.completed_at).toLocaleString()
           : 'еще не завершено'}
-      </div>
+      </p>
       <Link to="/dashboard" className="back-button">
         ← Назад
       </Link>

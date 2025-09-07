@@ -15,41 +15,38 @@ const Header = ({ user, onLogout }) => {
       <div className="container">
         <div className="header-content">
           <div className="logo">
-            <Link to="/">AI-тренажер</Link>
+            <Link to="/dashboard">AI Trainer</Link>
           </div>
-
-          <nav className="nav">
-            {user && (
-              <>
-                {user.role === 'admin' ? (
+          
+          {user && (
+            <>
+              <nav className="nav">
+                <Link to="/dashboard" className="nav-link">
+                  Дашборд
+                </Link>
+                {user.role === 'admin' && (
                   <>
-                    <Link to="/admin" className="nav-link">Дашборд</Link>
-                    <Link to="/admin/scenarios" className="nav-link">Сценарии</Link>
-                    <Link to="/admin/users" className="nav-link">Пользователи</Link>
-                  </>
-                ) : (
-                  <>
-                    <Link to="/dashboard" className="nav-link">Мои тренировки</Link>
+                    <Link to="/admin" className="nav-link">
+                      Админ
+                    </Link>
+                    <Link to="/admin/scenarios" className="nav-link">
+                      Сценарии
+                    </Link>
+                    <Link to="/admin/users" className="nav-link">
+                      Пользователи
+                    </Link>
                   </>
                 )}
-              </>
-            )}
-          </nav>
-
-          <div className="user-menu">
-            {user ? (
+              </nav>
+              
               <div className="user-info">
-                <span className="user-name">{user.full_name}</span>
-                <button onClick={handleLogout} className="btn btn-secondary">
+                <span className="user-name">{user.email || user.username}</span>
+                <button onClick={handleLogout} className="btn btn-outline">
                   Выйти
                 </button>
               </div>
-            ) : (
-              <Link to="/login" className="btn btn-primary">
-                Войти
-              </Link>
-            )}
-          </div>
+            </>
+          )}
         </div>
       </div>
     </header>

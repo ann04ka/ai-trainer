@@ -35,45 +35,63 @@ const UserDashboard = () => {
 
   return (
     <div className="user-dashboard">
-      <section className="scenarios-section">
-        <h2>Доступные сценарии</h2>
-        {scenarios.length === 0 ? (
-          <p>Нет доступных сценариев :(</p>
-        ) : (
-          scenarios.map((scenario) => (
-            <div key={scenario.id} className="scenario-card">
-              <h3>{scenario.title}</h3>
-              <p>{scenario.description || 'Без описания'}</p>
-              <Link to={`/training/${scenario.id}`} className="start-button">
-                Начать
-              </Link>
+      <div className="container">
+        <section className="scenarios-section">
+          <h2>Доступные сценарии</h2>
+          {scenarios.length === 0 ? (
+            <p>Нет доступных сценариев :(</p>
+          ) : (
+            <div className="scenarios-grid">
+              {scenarios.map((scenario) => (
+                <div key={scenario.id} className="scenario-card">
+                  <h3>{scenario.title}</h3>
+                  <p>{scenario.description || 'Без описания'}</p>
+                  <Link to={`/training/${scenario.id}`} className="btn btn-primary">
+                    Начать тренировку
+                  </Link>
+                </div>
+              ))}
             </div>
-          ))
-        )}
-      </section>
+          )}
+        </section>
 
-      <section className="sessions-section">
-        <h2>Мои сессии</h2>
-        {sessions.length === 0 ? (
-          <p>Вы еще не проходили тренировки :(</p>
-        ) : (
-          sessions.map((sess) => (
-            <div key={sess.id} className="session-card">
-              <h3>Сценарий #{sess.scenario_id}</h3>
-              <p>Начато: {new Date(sess.started_at).toLocaleString()}</p>
-              <p>Статус: {sess.completed_at ? 'Завершена' : 'В процессе'}</p>
-              <div className="session-actions">
-                <Link to={`/training/${sess.scenario_id}`} className="continue-button">
-                  Продолжить/Повторить
-                </Link>
-                <Link to={`/results/${sess.id}`} className="view-results-button">
-                  Посмотреть результаты
-                </Link>
-              </div>
+        <section className="sessions-section">
+          <h2>Мои тренировки</h2>
+          {sessions.length === 0 ? (
+            <p>Вы еще не проходили тренировки :(</p>
+          ) : (
+            <div className="sessions-list">
+              {sessions.map((sess) => (
+                <div key={sess.id} className="session-item">
+                  <div className="session-info">
+                    <h4>Сценарий #{sess.scenario_id}</h4>
+                    <div className="session-meta">
+                      <span>Начато: {new Date(sess.started_at).toLocaleString()}</span>
+                      <span className={`status ${sess.completed_at ? 'completed' : 'active'}`}>
+                        {sess.completed_at ? 'Завершена' : 'В процессе'}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="session-actions">
+                    <Link 
+                      to={`/training/session/${sess.id}`} 
+                      className="btn btn-outline"
+                    >
+                      {sess.completed_at ? 'Повторить' : 'Продолжить'}
+                    </Link>
+                    <Link 
+                      to={`/results/${sess.id}`} 
+                      className="btn btn-primary"
+                    >
+                      Результаты
+                    </Link>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))
-        )}
-      </section>
+          )}
+        </section>
+      </div>
     </div>
   );
 };

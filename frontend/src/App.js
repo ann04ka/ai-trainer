@@ -70,6 +70,7 @@ function App() {
           element={user ? <UserDashboard /> : <Navigate to="/login" />}
         />
 
+        {/* Admin routes */}
         <Route
           path="/admin"
           element={user ? <AdminDashboard /> : <Navigate to="/login" />}
@@ -83,22 +84,24 @@ function App() {
           element={user ? <UserManager /> : <Navigate to="/login" />}
         />
 
+        {/* Training routes - ИСПРАВЛЕНО */}
         <Route
-          path="/training/new/:scenarioId"
-          element={user ? <TrainingInterface /> : <Navigate to="/login" />}
+          path="/training/:scenarioId"
+          element={user ? <TrainingInterface mode="new" /> : <Navigate to="/login" />}
         />
         <Route
           path="/training/session/:sessionId"
-          element={user ? <TrainingInterface /> : <Navigate to="/login" />}
+          element={user ? <TrainingInterface mode="continue" /> : <Navigate to="/login" />}
         />
 
+        {/* Results route */}
         <Route
           path="/results/:sessionId"
           element={user ? <Results /> : <Navigate to="/login" />}
         />
 
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="*" element={<Navigate to="/" />} />
+        <Route path="*" element={<Navigate to="/dashboard" />} />
       </Routes>
     </Router>
   );

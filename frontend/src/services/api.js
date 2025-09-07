@@ -29,23 +29,27 @@ class ApiService {
       headers,
     };
 
-    const response = await fetch(url, config);
-    // Пытаемся распарсить JSON, если он есть
-    const data = await response.json().catch(() => ({}));
+    try {
+      console.log('API запрос:', url, config);
+      const response = await fetch(url, config);
+      const data = await response.json().catch(() => ({}));
 
-    if (!response.ok) {
-      // Обрабатываем неавторизованный доступ
-      if (response.status === 401 || data.detail === 'Not authenticated') {
-        localStorage.removeItem('token');
-        window.location.href = '/login';
-        return;
+      if (!response.ok) {
+        console.error('API ошибка:', response.status, data);
+        // Убираем автоматический редирект, просто бросаем ошибку
+        if (response.status === 401 || data.detail === 'Not authenticated') {
+          localStorage.removeItem('token');
+          throw new Error('Необходима авторизация');
+        }
+        throw new Error(data.detail || `HTTP error! status: ${response.status}`);
       }
 
-      // Иные ошибки
-      throw new Error(data.detail || `HTTP error! status: ${response.status}`);
+      console.log('API ответ:', data);
+      return data;
+    } catch (error) {
+      console.error(`API ${endpoint} failed:`, error);
+      throw error;
     }
-
-    return data;
   }
 
   get(endpoint) {
@@ -70,7 +74,6 @@ const apiService = new ApiService();
 // Auth Service
 export const authService = {
   async login(credentials) {
-    // Для OAuth2PasswordRequestForm => application/x-www-form-urlencoded
     const formData = new URLSearchParams();
     formData.append('username', credentials.username);
     formData.append('password', credentials.password);
@@ -88,10 +91,7 @@ export const authService = {
   },
 
   register(userData) {
-    return apiService.post(
-      '/api/auth/register',
-      JSON.stringify(userData)
-    );
+    return apiService.post('/api/auth/register', JSON.stringify(userData));
   },
 
   getCurrentUser() {
@@ -99,7 +99,7 @@ export const authService = {
   },
 };
 
-// Scenario Service (для обычных пользователей)
+// Scenario Service
 export const scenarioService = {
   getScenarios() {
     return apiService.get('/api/scenarios/');
@@ -117,17 +117,17 @@ export const trainingService = {
   },
 
   getSessionHistory(sessionId) {
+    if (!sessionId) throw new Error('Session ID is required');
     return apiService.get(`/api/training/sessions/${sessionId}`);
   },
 
   startSession(scenarioId) {
-    return apiService.post(
-      '/api/training/start',
-      JSON.stringify({ scenario_id: scenarioId })
-    );
+    if (!scenarioId) throw new Error('Scenario ID is required');
+    return apiService.post('/api/training/start', JSON.stringify({ scenario_id: scenarioId }));
   },
 
   completeSession(sessionId, score, feedback = null) {
+    if (!sessionId) throw new Error('Session ID is required');
     return apiService.put(
       `/api/training/sessions/${sessionId}/complete`,
       JSON.stringify({ score, feedback })
@@ -135,6 +135,8 @@ export const trainingService = {
   },
 
   sendMessage(sessionId, message) {
+    if (!sessionId) throw new Error('Session ID is required');
+    if (!message) throw new Error('Message is required');
     return apiService.post(
       `/api/training/chat/${sessionId}`,
       JSON.stringify({ message })
@@ -142,17 +144,13 @@ export const trainingService = {
   },
 
   requestHint(sessionId) {
-    return apiService.post(
-      '/api/training/hint',
-      JSON.stringify({ session_id: sessionId })
-    );
+    if (!sessionId) throw new Error('Session ID is required');
+    return apiService.post('/api/training/hint', JSON.stringify({ session_id: sessionId }));
   },
 
   requestEvaluation(sessionId) {
-    return apiService.post(
-      '/api/training/evaluation',
-      JSON.stringify({ session_id: sessionId })
-    );
+    if (!sessionId) throw new Error('Session ID is required');
+    return apiService.post('/api/training/evaluation', JSON.stringify({ session_id: sessionId }));
   },
 };
 
@@ -163,9 +161,7 @@ export const adminService = {
   },
 
   updateUserRole(userId, role) {
-    return apiService.put(
-      `/api/admin/users/${userId}/role?role=${role}`
-    );
+    return apiService.put(`/api/admin/users/${userId}/role?role=${role}`);
   },
 
   deleteUser(userId) {
@@ -177,10 +173,7 @@ export const adminService = {
   },
 
   createScenario(scenarioData) {
-    return apiService.post(
-      '/api/admin/scenarios',
-      JSON.stringify(scenarioData)
-    );
+    return apiService.post('/api/admin/scenarios', JSON.stringify(scenarioData));
   },
 
   deleteScenario(scenarioId) {
