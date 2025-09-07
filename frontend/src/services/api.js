@@ -7,7 +7,6 @@ class ApiService {
     this.baseURL = API_BASE_URL;
   }
 
-  // Универсальный метод для всех запросов
   async request(endpoint, options = {}) {
     const url = `${this.baseURL}${endpoint}`;
     const useForm = options.body instanceof URLSearchParams;
@@ -18,38 +17,27 @@ class ApiService {
       ...options.headers,
     };
 
-    // Добавляем токен, если есть
     const token = localStorage.getItem('token');
     if (token) {
       headers.Authorization = `Bearer ${token}`;
     }
 
-    const config = {
-      ...options,
-      headers,
-    };
+    const config = { ...options, headers };
+    console.log('API запрос:', url, config);
+    const response = await fetch(url, config);
+    const data = await response.json().catch(() => ({}));
 
-    try {
-      console.log('API запрос:', url, config);
-      const response = await fetch(url, config);
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        console.error('API ошибка:', response.status, data);
-        // Убираем автоматический редирект, просто бросаем ошибку
-        if (response.status === 401 || data.detail === 'Not authenticated') {
-          localStorage.removeItem('token');
-          throw new Error('Необходима авторизация');
-        }
-        throw new Error(data.detail || `HTTP error! status: ${response.status}`);
+    if (!response.ok) {
+      console.error('API ошибка:', response.status, data);
+      if (response.status === 401 || data.detail === 'Not authenticated') {
+        localStorage.removeItem('token');
+        throw new Error('Необходима авторизация');
       }
-
-      console.log('API ответ:', data);
-      return data;
-    } catch (error) {
-      console.error(`API ${endpoint} failed:`, error);
-      throw error;
+      throw new Error(data.detail || `HTTP error! status: ${response.status}`);
     }
+
+    console.log('API ответ:', data);
+    return data;
   }
 
   get(endpoint) {
@@ -77,23 +65,18 @@ export const authService = {
     const formData = new URLSearchParams();
     formData.append('username', credentials.username);
     formData.append('password', credentials.password);
-
     const data = await apiService.request('/api/auth/login', {
       method: 'POST',
       body: formData,
     });
-
     if (data && data.access_token) {
       localStorage.setItem('token', data.access_token);
     }
-
     return data;
   },
-
   register(userData) {
     return apiService.post('/api/auth/register', JSON.stringify(userData));
   },
-
   getCurrentUser() {
     return apiService.get('/api/auth/me');
   },
@@ -104,7 +87,6 @@ export const scenarioService = {
   getScenarios() {
     return apiService.get('/api/scenarios/');
   },
-
   getScenario(id) {
     return apiService.get(`/api/scenarios/${id}`);
   },
@@ -115,25 +97,17 @@ export const trainingService = {
   getMySessions() {
     return apiService.get('/api/training/sessions');
   },
-
   getSessionHistory(sessionId) {
     if (!sessionId) throw new Error('Session ID is required');
     return apiService.get(`/api/training/sessions/${sessionId}`);
   },
-
   startSession(scenarioId) {
     if (!scenarioId) throw new Error('Scenario ID is required');
-    return apiService.post('/api/training/start', JSON.stringify({ scenario_id: scenarioId }));
-  },
-
-  completeSession(sessionId, score, feedback = null) {
-    if (!sessionId) throw new Error('Session ID is required');
-    return apiService.put(
-      `/api/training/sessions/${sessionId}/complete`,
-      JSON.stringify({ score, feedback })
+    return apiService.post(
+      '/api/training/start',
+      JSON.stringify({ scenario_id: scenarioId })
     );
   },
-
   sendMessage(sessionId, message) {
     if (!sessionId) throw new Error('Session ID is required');
     if (!message) throw new Error('Message is required');
@@ -142,15 +116,26 @@ export const trainingService = {
       JSON.stringify({ message })
     );
   },
-
   requestHint(sessionId) {
     if (!sessionId) throw new Error('Session ID is required');
-    return apiService.post('/api/training/hint', JSON.stringify({ session_id: sessionId }));
+    return apiService.post(
+      `/api/training/sessions/${sessionId}/hint`,
+      JSON.stringify({ session_id: sessionId })
+    );
   },
-
   requestEvaluation(sessionId) {
     if (!sessionId) throw new Error('Session ID is required');
-    return apiService.post('/api/training/evaluation', JSON.stringify({ session_id: sessionId }));
+    return apiService.post(
+      `/api/training/sessions/${sessionId}/evaluation`,
+      JSON.stringify({ session_id: sessionId })
+    );
+  },
+  completeSession(sessionId, score, feedback = null) {
+    if (!sessionId) throw new Error('Session ID is required');
+    return apiService.put(
+      `/api/training/sessions/${sessionId}/complete`,
+      JSON.stringify({ score, feedback })
+    );
   },
 };
 
@@ -159,34 +144,27 @@ export const adminService = {
   getUsers() {
     return apiService.get('/api/admin/users');
   },
-
   updateUserRole(userId, role) {
     return apiService.put(`/api/admin/users/${userId}/role?role=${role}`);
   },
-
   deleteUser(userId) {
     return apiService.delete(`/api/admin/users/${userId}`);
   },
-
   getScenarios() {
     return apiService.get('/api/admin/scenarios');
   },
-
   createScenario(scenarioData) {
     return apiService.post('/api/admin/scenarios', JSON.stringify(scenarioData));
   },
-
   deleteScenario(scenarioId) {
     return apiService.delete(`/api/admin/scenarios/${scenarioId}`);
   },
-
   async getDashboard() {
     try {
       const [users, scenarios] = await Promise.all([
         this.getUsers().catch(() => []),
         this.getScenarios().catch(() => []),
       ]);
-
       return {
         stats: {
           totalUsers: Array.isArray(users) ? users.length : 0,
