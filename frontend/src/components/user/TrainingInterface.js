@@ -7,14 +7,13 @@ import './TrainingInterface.css';
 const TrainingInterface = () => {
   const { scenarioId } = useParams();
   const navigate = useNavigate();
-
+  
   const [session, setSession] = useState(null);
   const [messages, setMessages] = useState([]);
   const [currentMessage, setCurrentMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [sessionLoading, setSessionLoading] = useState(true);
   const [isCompleted, setIsCompleted] = useState(false);
-
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
@@ -32,19 +31,25 @@ const TrainingInterface = () => {
   const startTrainingSession = async () => {
     try {
       setSessionLoading(true);
+      console.log('Запуск тренировки для сценария:', scenarioId);
+      
       const response = await trainingService.startSession(parseInt(scenarioId));
-
+      console.log('Ответ от API:', response);
+      
       setSession(response);
-      setMessages([{
-        id: Date.now(),
-        type: 'ai',
-        content: response.ai_message,
-        timestamp: new Date().toISOString()
-      }]);
-
+      
+      // Добавляем начальное сообщение от AI, если оно есть
+      if (response.ai_message) {
+        setMessages([{
+          id: Date.now(),
+          type: 'ai',
+          content: response.ai_message,
+          timestamp: new Date().toISOString()
+        }]);
+      }
     } catch (error) {
       console.error('Ошибка запуска тренировки:', error);
-      alert('Не удалось начать тренировку');
+      alert('Не удалось начать тренировку: ' + error.message);
       navigate('/dashboard');
     } finally {
       setSessionLoading(false);
@@ -52,7 +57,7 @@ const TrainingInterface = () => {
   };
 
   const sendMessage = async () => {
-    if (!currentMessage.trim() || loading) return;
+    if (!currentMessage.trim() || loading || !session) return;
 
     const userMessage = {
       id: Date.now(),
@@ -66,23 +71,24 @@ const TrainingInterface = () => {
     setLoading(true);
 
     try {
+      console.log('Отправка сообщения:', currentMessage);
       const response = await trainingService.sendMessage(session.session_id, currentMessage);
+      console.log('Ответ AI:', response);
 
       const aiMessage = {
         id: Date.now() + 1,
         type: 'ai',
-        content: response.ai_message,
+        content: response.ai_message || response.message || 'Ответ получен',
         timestamp: new Date().toISOString()
       };
 
       setMessages(prev => [...prev, aiMessage]);
-
     } catch (error) {
       console.error('Ошибка отправки сообщения:', error);
       const errorMessage = {
         id: Date.now() + 1,
         type: 'error',
-        content: 'Произошла ошибка при обработке сообщения',
+        content: 'Произошла ошибка при обработке сообщения: ' + error.message,
         timestamp: new Date().toISOString()
       };
       setMessages(prev => [...prev, errorMessage]);
@@ -92,47 +98,65 @@ const TrainingInterface = () => {
   };
 
   const requestHint = async () => {
-    if (loading) return;
+    if (loading || !session) return;
 
     setLoading(true);
+
     try {
+      console.log('Запрос подсказки для сессии:', session.session_id);
       const response = await trainingService.requestHint(session.session_id);
+      console.log('Подсказка получена:', response);
 
       const hintMessage = {
         id: Date.now(),
         type: 'hint',
-        content: response.hint,
+        content: response.hint || 'Подсказка получена',
         timestamp: new Date().toISOString()
       };
 
       setMessages(prev => [...prev, hintMessage]);
-
     } catch (error) {
       console.error('Ошибка запроса подсказки:', error);
+      const errorMessage = {
+        id: Date.now(),
+        type: 'error',
+        content: 'Ошибка получения подсказки: ' + error.message,
+        timestamp: new Date().toISOString()
+      };
+      setMessages(prev => [...prev, errorMessage]);
     } finally {
       setLoading(false);
     }
   };
 
   const requestEvaluation = async () => {
-    if (loading) return;
+    if (loading || !session) return;
 
     setLoading(true);
+
     try {
+      console.log('Запрос оценки для сессии:', session.session_id);
       const response = await trainingService.requestEvaluation(session.session_id);
+      console.log('Оценка получена:', response);
 
       const evaluationMessage = {
         id: Date.now(),
         type: 'evaluation',
-        content: response.evaluation,
+        content: response.evaluation || JSON.stringify(response),
         timestamp: new Date().toISOString()
       };
 
       setMessages(prev => [...prev, evaluationMessage]);
       setIsCompleted(true);
-
     } catch (error) {
       console.error('Ошибка запроса оценки:', error);
+      const errorMessage = {
+        id: Date.now(),
+        type: 'error',
+        content: 'Ошибка получения оценки: ' + error.message,
+        timestamp: new Date().toISOString()
+      };
+      setMessages(prev => [...prev, errorMessage]);
     } finally {
       setLoading(false);
     }
@@ -145,157 +169,128 @@ const TrainingInterface = () => {
     }
   };
 
+  const formatEvaluation = (evaluation) => {
+    if (typeof evaluation === 'string') {
+      return evaluation;
+    }
+    
+    if (typeof evaluation === 'object') {
+      let formatted = '';
+      if (evaluation.score) {
+        formatted += `Оценка: ${evaluation.score}/10\n\n`;
+      }
+      if (evaluation.feedback) {
+        formatted += `Отзыв:\n${evaluation.feedback}\n\n`;
+      }
+      if (evaluation.recommendations) {
+        formatted += `Рекомендации:\n${evaluation.recommendations}`;
+      }
+      return formatted || JSON.stringify(evaluation, null, 2);
+    }
+    
+    return evaluation.toString();
+  };
+
   if (sessionLoading) {
-    return <Loading message="Подготовка тренировки..." />;
+    return <Loading />;
+  }
+
+  if (!session) {
+    return (
+      <div className="training-interface">
+        <div className="error-message">
+          <h2>Ошибка загрузки тренировки</h2>
+          <p>Не удалось загрузить сессию тренировки</p>
+          <button onClick={() => navigate('/dashboard')} className="back-button">
+            Вернуться к дашборду
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="container">
-      <div className="training-interface">
-        <div className="training-header">
-          <h2>Тренировка в процессе</h2>
-          <div className="training-controls">
-            <button 
-              onClick={() => navigate('/dashboard')}
-              className="btn btn-secondary"
-            >
-              Завершить тренировку
-            </button>
-          </div>
-        </div>
-
-        <div className="chat-container">
-          <div className="messages-container">
-            {messages.map((message) => (
-              <div key={message.id} className={`message ${message.type}-message`}>
-                <div className="message-content">
-                  {message.type === 'evaluation' ? (
-                    <div className="evaluation-content">
-                      <div dangerouslySetInnerHTML={{ __html: formatEvaluation(message.content) }} />
-                    </div>
-                  ) : (
-                    <div className="message-text">
-                      {message.content}
-                    </div>
-                  )}
-                </div>
-                <div className="message-timestamp">
-                  {new Date(message.timestamp).toLocaleTimeString()}
-                </div>
-              </div>
-            ))}
-
-            {loading && (
-              <div className="message ai-message">
-                <div className="message-content">
-                  <div className="typing-indicator">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <div ref={messagesEndRef} />
-          </div>
-
-          {!isCompleted && (
-            <div className="input-container">
-              <div className="action-buttons">
-                <button 
-                  onClick={requestHint}
-                  disabled={loading}
-                  className="btn btn-outline"
-                >
-                  💡 Подсказка
-                </button>
-                <button 
-                  onClick={requestEvaluation}
-                  disabled={loading}
-                  className="btn btn-outline"
-                >
-                  📊 Запросить оценку
-                </button>
-              </div>
-
-              <div className="message-input-container">
-                <textarea
-                  value={currentMessage}
-                  onChange={(e) => setCurrentMessage(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  placeholder="Введите ваш ответ..."
-                  disabled={loading}
-                  rows={3}
-                  className="message-input"
-                />
-                <button 
-                  onClick={sendMessage}
-                  disabled={loading || !currentMessage.trim()}
-                  className="btn btn-primary send-button"
-                >
-                  ➤
-                </button>
-              </div>
-            </div>
-          )}
-
-          {isCompleted && (
-            <div className="completion-actions">
-              <button 
-                onClick={() => navigate('/dashboard')}
-                className="btn btn-primary"
-              >
-                Вернуться к дашборду
-              </button>
-              <button 
-                onClick={() => window.location.reload()}
-                className="btn btn-secondary"
-              >
-                Повторить тренировку
-              </button>
-            </div>
-          )}
+    <div className="training-interface">
+      <div className="training-header">
+        <h1>Тренировка - Сценарий #{scenarioId}</h1>
+        <div className="training-controls">
+          <button 
+            onClick={requestHint} 
+            disabled={loading || isCompleted}
+            className="hint-button"
+          >
+            {loading ? 'Загрузка...' : 'Подсказка'}
+          </button>
+          <button 
+            onClick={requestEvaluation} 
+            disabled={loading || isCompleted}
+            className="evaluation-button"
+          >
+            {loading ? 'Загрузка...' : 'Завершить'}
+          </button>
         </div>
       </div>
+
+      <div className="messages-container">
+        {messages.map((message) => (
+          <div key={message.id} className={`message ${message.type}`}>
+            <div className="message-content">
+              {message.type === 'evaluation' ? (
+                <pre>{formatEvaluation(message.content)}</pre>
+              ) : (
+                message.content
+              )}
+            </div>
+            <div className="message-timestamp">
+              {new Date(message.timestamp).toLocaleTimeString()}
+            </div>
+          </div>
+        ))}
+        {loading && <div className="loading-message">AI думает...</div>}
+        <div ref={messagesEndRef} />
+      </div>
+
+      {!isCompleted && (
+        <div className="input-container">
+          <textarea
+            value={currentMessage}
+            onChange={(e) => setCurrentMessage(e.target.value)}
+            onKeyPress={handleKeyPress}
+            placeholder="Введите ваш ответ..."
+            disabled={loading}
+            className="message-input"
+            rows="3"
+          />
+          <button 
+            onClick={sendMessage} 
+            disabled={loading || !currentMessage.trim()}
+            className="send-button"
+          >
+            {loading ? 'Отправка...' : 'Отправить'}
+          </button>
+        </div>
+      )}
+      
+      {isCompleted && (
+        <div className="completion-message">
+          <p>Тренировка завершена!</p>
+          <div className="completion-actions">
+            <button onClick={() => navigate('/dashboard')} className="back-button">
+              Вернуться к дашборду
+            </button>
+            {session.session_id && (
+              <button 
+                onClick={() => navigate(`/results/${session.session_id}`)} 
+                className="results-button"
+              >
+                Посмотреть результаты
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
-};
-
-// Функция для форматирования результатов оценки
-const formatEvaluation = (evaluation) => {
-  if (typeof evaluation === 'string') {
-    return evaluation.replace(/\n/g, '<br/>');
-  }
-
-  if (typeof evaluation === 'object') {
-    let formatted = '<div class="evaluation-summary">';
-
-    if (evaluation.total_score) {
-      formatted += `<h3>Общая оценка: ${evaluation.total_score}/5.0</h3>`;
-    }
-
-    if (evaluation.criteria_scores) {
-      formatted += '<h4>Оценки по критериям:</h4><ul>';
-      Object.entries(evaluation.criteria_scores).forEach(([criterion, score]) => {
-        formatted += `<li>${criterion}: ${score}/5</li>`;
-      });
-      formatted += '</ul>';
-    }
-
-    if (evaluation.feedback) {
-      formatted += `<h4>Обратная связь:</h4><p>${evaluation.feedback}</p>`;
-    }
-
-    if (evaluation.recommendations) {
-      formatted += `<h4>Рекомендации:</h4><p>${evaluation.recommendations}</p>`;
-    }
-
-    formatted += '</div>';
-    return formatted;
-  }
-
-  return evaluation.toString();
 };
 
 export default TrainingInterface;

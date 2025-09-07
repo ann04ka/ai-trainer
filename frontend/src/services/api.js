@@ -40,6 +40,7 @@ class ApiService {
         window.location.href = '/login';
         return;
       }
+
       // Иные ошибки
       throw new Error(data.detail || `HTTP error! status: ${response.status}`);
     }
@@ -103,6 +104,7 @@ export const scenarioService = {
   getScenarios() {
     return apiService.get('/api/scenarios/');
   },
+
   getScenario(id) {
     return apiService.get(`/api/scenarios/${id}`);
   },
@@ -110,26 +112,46 @@ export const scenarioService = {
 
 // Training Service
 export const trainingService = {
-	getMySessions() {
+  getMySessions() {
     return apiService.get('/api/training/sessions');
   },
-  
+
+  getSessionHistory(sessionId) {
+    return apiService.get(`/api/training/sessions/${sessionId}`);
+  },
+
   startSession(scenarioId) {
     return apiService.post(
       '/api/training/start',
       JSON.stringify({ scenario_id: scenarioId })
     );
   },
+
   completeSession(sessionId, score, feedback = null) {
     return apiService.put(
       `/api/training/sessions/${sessionId}/complete`,
       JSON.stringify({ score, feedback })
     );
   },
+
   sendMessage(sessionId, message) {
     return apiService.post(
       `/api/training/chat/${sessionId}`,
       JSON.stringify({ message })
+    );
+  },
+
+  requestHint(sessionId) {
+    return apiService.post(
+      '/api/training/hint',
+      JSON.stringify({ session_id: sessionId })
+    );
+  },
+
+  requestEvaluation(sessionId) {
+    return apiService.post(
+      '/api/training/evaluation',
+      JSON.stringify({ session_id: sessionId })
     );
   },
 };
@@ -139,32 +161,39 @@ export const adminService = {
   getUsers() {
     return apiService.get('/api/admin/users');
   },
+
   updateUserRole(userId, role) {
     return apiService.put(
       `/api/admin/users/${userId}/role?role=${role}`
     );
   },
+
   deleteUser(userId) {
     return apiService.delete(`/api/admin/users/${userId}`);
   },
+
   getScenarios() {
     return apiService.get('/api/admin/scenarios');
   },
+
   createScenario(scenarioData) {
     return apiService.post(
       '/api/admin/scenarios',
       JSON.stringify(scenarioData)
     );
   },
+
   deleteScenario(scenarioId) {
     return apiService.delete(`/api/admin/scenarios/${scenarioId}`);
   },
+
   async getDashboard() {
     try {
       const [users, scenarios] = await Promise.all([
         this.getUsers().catch(() => []),
         this.getScenarios().catch(() => []),
       ]);
+
       return {
         stats: {
           totalUsers: Array.isArray(users) ? users.length : 0,
@@ -179,4 +208,3 @@ export const adminService = {
 };
 
 export default apiService;
-
