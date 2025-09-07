@@ -33,7 +33,8 @@
 3. **Запустите установку**:
 
    ```bash
-   scripts\setup.bat
+   User>cd f1x5t1\docker
+   User\f1x5t1\docker>docker-compose up --build
    ```
 
 4. **Отредактируйте файл .env**:
@@ -115,10 +116,10 @@
 
 ```bash
 # Запуск
-scripts\start.bat
+docker-compose up --build
 
 # Остановка  
-scripts\stop.bat
+docker-compose down
 
 # Просмотр логов
 docker-compose -f docker/docker-compose.yml logs
@@ -136,7 +137,6 @@ ai-trainer/
 ├── langflow/          # AI обработка
 ├── database/          # SQL схема и данные
 ├── docker/            # Docker конфигурация
-├── scripts/           # Скрипты управления
 └── README.md
 ```
 
