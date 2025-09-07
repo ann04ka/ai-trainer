@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { trainingService } from '../../services/api';
 import Loading from '../common/Loading';
+import './Results.css';
 
 const Results = () => {
   const { sessionId } = useParams();
@@ -9,139 +10,42 @@ const Results = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    loadSessionResults();
-  }, [sessionId]);
-
-  const loadSessionResults = async () => {
+  const loadSessionResults = useCallback(async () => {
     try {
       setLoading(true);
-      setError(null);
-      
-      if (!sessionId) {
-        throw new Error('ID сессии не указан');
-      }
-      
-      console.log('Загрузка результатов для сессии:', sessionId);
       const response = await trainingService.getSessionHistory(sessionId);
-      console.log('Результаты сессии:', response);
-      
       setSession(response);
-    } catch (error) {
-      console.error('Ошибка загрузки результатов:', error);
-      setError(error.message);
+    } catch (err) {
+      setError(err.message);
     } finally {
       setLoading(false);
     }
-  };
+  }, [sessionId]);
 
-  if (loading) {
-    return <Loading />;
-  }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    loadSessionResults();
+  }, []);
 
-  if (error) {
-    return (
-      <div className="results-container">
-        <div className="error-message">
-          <h2>Ошибка загрузки результатов</h2>
-          <p>{error}</p>
-          <Link to="/dashboard" className="back-button">
-            Вернуться к дашборду
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  if (!session) {
-    return (
-      <div className="results-container">
-        <div className="error-message">
-          <h2>Сессия не найдена</h2>
-          <p>Не удалось найти данные для сессии #{sessionId}</p>
-          <Link to="/dashboard" className="back-button">
-            Вернуться к дашборду
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <Loading />;
+  if (error) return <div className="error-message">Ошибка: {error}</div>;
+  if (!session) return <div>Сессия не найдена.</div>;
 
   return (
     <div className="results-container">
-      <div className="results-header">
-        <h1>Результаты тренировки</h1>
-        <Link to="/dashboard" className="back-button">
-          ← Вернуться к дашборду
-        </Link>
+      <h2>Результаты тренировки</h2>
+      <div>Сценарий: #{session.scenario_id}</div>
+      <div>Оценка: {session.score ?? 'нет оценки'}</div>
+      <div>Начато: {new Date(session.started_at).toLocaleString()}</div>
+      <div>
+        Завершено:{' '}
+        {session.completed_at
+          ? new Date(session.completed_at).toLocaleString()
+          : 'еще не завершено'}
       </div>
-
-      <div className="results-content">
-        <div className="session-info">
-          <div className="info-card">
-            <h3>Информация о сессии</h3>
-            <div className="info-row">
-              <span className="label">ID сессии:</span>
-              <span className="value">{session.id || session.session_id}</span>
-            </div>
-            <div className="info-row">
-              <span className="label">Сценарий:</span>
-              <span className="value">#{session.scenario_id}</span>
-            </div>
-            <div className="info-row">
-              <span className="label">Начато:</span>
-              <span className="value">
-                {new Date(session.started_at).toLocaleString()}
-              </span>
-            </div>
-            <div className="info-row">
-              <span className="label">Завершено:</span>
-              <span className="value">
-                {session.completed_at 
-                  ? new Date(session.completed_at).toLocaleString()
-                  : 'Еще не завершено'
-                }
-              </span>
-            </div>
-            <div className="info-row">
-              <span className="label">Оценка:</span>
-              <span className="value">
-                {session.score !== null && session.score !== undefined 
-                  ? `${session.score}/10` 
-                  : 'Нет оценки'
-                }
-              </span>
-            </div>
-          </div>
-
-          {session.feedback && (
-            <div className="info-card">
-              <h3>Обратная связь</h3>
-              <div className="feedback-content">
-                <pre>{session.feedback}</pre>
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className="results-actions">
-          <Link 
-            to={`/training/${session.scenario_id}`} 
-            className="repeat-button"
-          >
-            Повторить тренировку
-          </Link>
-          
-          {!session.completed_at && (
-            <Link 
-              to={`/training/${session.scenario_id}`} 
-              className="continue-button"
-            >
-              Продолжить тренировку
-            </Link>
-          )}
-        </div>
-      </div>
+      <Link to="/dashboard" className="back-button">
+        ← Назад
+      </Link>
     </div>
   );
 };
