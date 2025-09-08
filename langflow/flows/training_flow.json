@@ -2,101 +2,566 @@
   "data": {
     "nodes": [
       {
-        "id": "input_node",
-        "type": "ChatInput",
-        "position": {"x": 100, "y": 100},
+        "width": 384,
+        "height": 640,
+        "id": "ChatInput-AXVnJ",
+        "type": "genericNode",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
         "data": {
-          "template": {
-            "input_value": {
-              "type": "str",
-              "required": true,
-              "placeholder": "Введите сообщение",
-              "show": true
-            }
-          }
-        }
-      },
-      {
-        "id": "system_prompt",
-        "type": "SystemMessage", 
-        "position": {"x": 300, "y": 100},
-        "data": {
-          "template": {
+          "type": "ChatInput",
+          "node": {
             "template": {
-              "type": "str",
-              "required": true,
-              "value": "Вы - AI-коуч для тренировки soft-skills. Ваша задача - проводить диалоговые тренировки согласно заданным сценариям. Отвечайте конструктивно и помогайте развивать навыки пользователя.",
-              "show": true
-            }
-          }
-        }
+              "input_value": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "password": false,
+                "name": "input_value",
+                "display_name": "Text",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "sender": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": false,
+                "multiline": false,
+                "value": "User",
+                "password": false,
+                "name": "sender",
+                "display_name": "Sender Type",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "sender_name": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": "User",
+                "password": false,
+                "name": "sender_name",
+                "display_name": "Sender Name",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "session_id": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "password": false,
+                "name": "session_id",
+                "display_name": "Session ID",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "should_store_message": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": false,
+                "multiline": false,
+                "value": true,
+                "password": false,
+                "name": "should_store_message",
+                "display_name": "Store Messages",
+                "type": "bool",
+                "info": "",
+                "list": false
+              }
+            },
+            "description": "Get chat inputs from the Playground.",
+            "base_classes": [
+              "Message"
+            ],
+            "display_name": "Chat Input",
+            "documentation": "",
+            "custom_fields": {},
+            "output_types": [],
+            "pinned": false,
+            "conditional_paths": [],
+            "frozen": false,
+            "outputs": [
+              {
+                "types": [
+                  "Message"
+                ],
+                "selected": "Message",
+                "name": "message",
+                "display_name": "Message",
+                "method": "message_response"
+              }
+            ],
+            "field_order": [],
+            "beta": false,
+            "edited": false
+          },
+          "id": "ChatInput-AXVnJ",
+          "value": null
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 100,
+          "y": 100
+        },
+        "dragging": false
       },
       {
+        "width": 384,
+        "height": 331,
+        "id": "SystemMessage-vfXhz",
+        "type": "genericNode",
+        "position": {
+          "x": 300,
+          "y": 100
+        },
+        "data": {
+          "type": "SystemMessage",
+          "node": {
+            "template": {
+              "template": {
+                "dynamic": false,
+                "required": true,
+                "placeholder": "",
+                "show": true,
+                "multiline": true,
+                "value": "Вы — AI-коуч по развитию soft-skills. Ваша задача: вести диалоговую тренировку по сценарию, давать конструктивную обратную связь и задавать следующий вопрос, поддерживая вовлеченность. Отвечайте ясно, по делу и доброжелательно.",
+                "password": false,
+                "name": "template",
+                "display_name": "Template",
+                "type": "str",
+                "info": "",
+                "list": false
+              }
+            },
+            "description": "Create a system message.",
+            "base_classes": [
+              "Message",
+              "SystemMessage",
+              "BaseMessage"
+            ],
+            "display_name": "System Message",
+            "documentation": "",
+            "custom_fields": {},
+            "output_types": [],
+            "pinned": false,
+            "conditional_paths": [],
+            "frozen": false,
+            "outputs": [
+              {
+                "types": [
+                  "Message"
+                ],
+                "selected": "Message",
+                "name": "message",
+                "display_name": "Message",
+                "method": "build_message"
+              }
+            ],
+            "field_order": [],
+            "beta": false,
+            "edited": false
+          },
+          "id": "SystemMessage-vfXhz",
+          "value": null
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 300,
+          "y": 100
+        },
+        "dragging": false
+      },
+      {
+        "width": 384,
+        "height": 622,
         "id": "ai_model",
-        "type": "ChatOpenAI",
-        "position": {"x": 500, "y": 100},
+        "type": "genericNode",
+        "position": {
+          "x": 520,
+          "y": 100
+        },
         "data": {
-          "template": {
-            "api_key": {
-              "type": "str",
-              "required": true,
-              "password": true
+          "type": "ChatOpenAI",
+          "node": {
+            "template": {
+              "callbacks": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": false,
+                "multiline": false,
+                "password": false,
+                "name": "callbacks",
+                "display_name": "Callbacks",
+                "type": "langchain_core.callbacks.base.BaseCallbackHandler",
+                "info": "",
+                "list": true
+              },
+              "api_key": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "password": true,
+                "name": "api_key",
+                "display_name": "OpenAI API Key",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "model": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": "gpt-4o-mini",
+                "password": false,
+                "name": "model",
+                "display_name": "Model Name",
+                "type": "str",
+                "info": "",
+                "list": false,
+                "options": ["gpt-4o-mini", "gpt-4o", "deepseek-chat"]
+              },
+              "temperature": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": 0.7,
+                "password": false,
+                "name": "temperature",
+                "display_name": "Temperature",
+                "type": "float",
+                "info": "",
+                "list": false
+              },
+              "max_tokens": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": 1500,
+                "password": false,
+                "name": "max_tokens",
+                "display_name": "Max Tokens",
+                "type": "int",
+                "info": "",
+                "list": false
+              },
+              "stream": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": false,
+                "password": false,
+                "name": "stream",
+                "display_name": "Stream",
+                "type": "bool",
+                "info": "",
+                "list": false
+              }
             },
-            "model": {
-              "type": "str", 
-              "value": "gpt-4o-mini",
-              "options": ["gpt-4o-mini", "gpt-4o", "deepseek-chat"],
-              "show": true
-            },
-            "temperature": {
-              "type": "float",
-              "value": 0.7,
-              "show": true
-            },
-            "max_tokens": {
-              "type": "int",
-              "value": 1500,
-              "show": true
-            }
-          }
-        }
+            "description": "OpenAI ChatGPT models.",
+            "base_classes": [
+              "ChatOpenAI",
+              "BaseChatModel",
+              "BaseLanguageModel",
+              "Runnable"
+            ],
+            "display_name": "ChatOpenAI",
+            "documentation": "",
+            "custom_fields": {},
+            "output_types": [],
+            "pinned": false,
+            "conditional_paths": [],
+            "frozen": false,
+            "outputs": [
+              {
+                "types": [
+                  "ChatOpenAI"
+                ],
+                "selected": "ChatOpenAI",
+                "name": "text",
+                "display_name": "Text",
+                "method": "text_response"
+              }
+            ],
+            "field_order": [],
+            "beta": false,
+            "edited": false
+          },
+          "id": "ai_model",
+          "value": null
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 520,
+          "y": 100
+        },
+        "dragging": false
       },
       {
-        "id": "output_node",
-        "type": "ChatOutput",
-        "position": {"x": 700, "y": 100},
+        "width": 384,
+        "height": 621,
+        "id": "ChatOutput-XkYtW",
+        "type": "genericNode",
+        "position": {
+          "x": 760,
+          "y": 100
+        },
         "data": {
-          "template": {
-            "input_value": {
-              "type": "str",
-              "required": true,
-              "show": true
-            }
-          }
-        }
+          "type": "ChatOutput",
+          "node": {
+            "template": {
+              "input_value": {
+                "dynamic": false,
+                "required": true,
+                "placeholder": "",
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "password": false,
+                "name": "input_value",
+                "display_name": "Text",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "sender": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": false,
+                "multiline": false,
+                "value": "AI Trainer",
+                "password": false,
+                "name": "sender",
+                "display_name": "Sender Type",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "sender_name": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": "AI Trainer",
+                "password": false,
+                "name": "sender_name",
+                "display_name": "Sender Name",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "session_id": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "password": false,
+                "name": "session_id",
+                "display_name": "Session ID",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "data_template": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": true,
+                "multiline": true,
+                "value": "{text}",
+                "password": false,
+                "name": "data_template",
+                "display_name": "Data Template",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "background_color": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": false,
+                "multiline": false,
+                "value": "",
+                "password": false,
+                "name": "background_color",
+                "display_name": "Background Color",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "chat_icon": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": false,
+                "multiline": false,
+                "value": "",
+                "password": false,
+                "name": "chat_icon",
+                "display_name": "Icon",
+                "type": "str",
+                "info": "",
+                "list": false
+              },
+              "text_color": {
+                "dynamic": false,
+                "required": false,
+                "placeholder": "",
+                "show": false,
+                "multiline": false,
+                "value": "",
+                "password": false,
+                "name": "text_color",
+                "display_name": "Text Color",
+                "type": "str",
+                "info": "",
+                "list": false
+              }
+            },
+            "description": "Display a chat message in the Playground.",
+            "base_classes": [
+              "Message"
+            ],
+            "display_name": "Chat Output",
+            "documentation": "",
+            "custom_fields": {},
+            "output_types": [],
+            "pinned": false,
+            "conditional_paths": [],
+            "frozen": false,
+            "outputs": [
+              {
+                "types": [
+                  "Message"
+                ],
+                "selected": "Message",
+                "name": "message",
+                "display_name": "Message",
+                "method": "message_response"
+              }
+            ],
+            "field_order": [],
+            "beta": false,
+            "edited": false
+          },
+          "id": "ChatOutput-XkYtW",
+          "value": null
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 760,
+          "y": 100
+        },
+        "dragging": false
       }
     ],
     "edges": [
       {
-        "id": "e1",
-        "source": "input_node",
+        "source": "ChatInput-AXVnJ",
+        "sourceHandle": "{œid:ChatInput-AXVnJ,dataType:Message,id:message}",
         "target": "ai_model",
-        "sourceHandle": "output",
-        "targetHandle": "input"
+        "targetHandle": "{œbaseClasses:BaseChatModel,dataType:Message,id:input}",
+        "data": {
+          "targetHandle": {
+            "dataType": "Message",
+            "id": "input",
+            "baseClasses": [
+              "BaseChatModel"
+            ]
+          },
+          "sourceHandle": {
+            "dataType": "Message",
+            "id": "message",
+            "baseClasses": [
+              "Message"
+            ]
+          }
+        },
+        "id": "reactflow__edge-ChatInput-AXVnJ{œid:ChatInput-AXVnJ,dataType:Message,id:message}-ai_model{œbaseClasses:BaseChatModel,dataType:Message,id:input}",
+        "className": "stroke-foreground stroke-connection",
+        "animated": false
       },
       {
-        "id": "e2",
-        "source": "system_prompt", 
+        "source": "SystemMessage-vfXhz",
+        "sourceHandle": "{œid:SystemMessage-vfXhz,dataType:Message,id:message}",
         "target": "ai_model",
-        "sourceHandle": "output",
-        "targetHandle": "system_message"
+        "targetHandle": "{œbaseClasses:BaseChatModel,dataType:SystemMessage,id:system_message}",
+        "data": {
+          "targetHandle": {
+            "dataType": "SystemMessage",
+            "id": "system_message",
+            "baseClasses": [
+              "BaseChatModel"
+            ]
+          },
+          "sourceHandle": {
+            "dataType": "Message",
+            "id": "message",
+            "baseClasses": [
+              "Message"
+            ]
+          }
+        },
+        "id": "reactflow__edge-SystemMessage-vfXhz{œid:SystemMessage-vfXhz,dataType:Message,id:message}-ai_model{œbaseClasses:BaseChatModel,dataType:SystemMessage,id:system_message}",
+        "className": "stroke-foreground stroke-connection",
+        "animated": false
       },
       {
-        "id": "e3",
         "source": "ai_model",
-        "target": "output_node",
-        "sourceHandle": "output",
-        "targetHandle": "input"
+        "sourceHandle": "{œid:ai_model,dataType:ChatOpenAI,id:text}",
+        "target": "ChatOutput-XkYtW",
+        "targetHandle": "{œbaseClasses:Message,dataType:str,id:input_value}",
+        "data": {
+          "targetHandle": {
+            "dataType": "str",
+            "id": "input_value",
+            "baseClasses": [
+              "Message"
+            ]
+          },
+          "sourceHandle": {
+            "dataType": "ChatOpenAI",
+            "id": "text",
+            "baseClasses": [
+              "ChatOpenAI"
+            ]
+          }
+        },
+        "id": "reactflow__edge-ai_model{œid:ai_model,dataType:ChatOpenAI,id:text}-ChatOutput-XkYtW{œbaseClasses:Message,dataType:str,id:input_value}",
+        "className": "stroke-foreground stroke-connection",
+        "animated": false
       }
     ],
     "viewport": {
@@ -104,5 +569,9 @@
       "y": 0,
       "zoom": 1
     }
-  }
+  },
+  "description": "Чат-поток для AI-тренировок soft-skills: ChatInput → SystemMessage → ChatOpenAI → ChatOutput",
+  "name": "AI Soft Skills Trainer Flow",
+  "last_tested_version": "1.0.18",
+  "endpoint_name": "ai-trainer-flow"
 }

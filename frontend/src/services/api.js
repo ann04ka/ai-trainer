@@ -1,5 +1,4 @@
 // src/services/api.js
-
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
 class ApiService {
@@ -9,6 +8,9 @@ class ApiService {
 
   async request(endpoint, options = {}) {
     const url = `${this.baseURL}${endpoint}`;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+
     const useForm = options.body instanceof URLSearchParams;
     const headers = {
       ...(useForm
@@ -16,42 +18,53 @@ class ApiService {
         : { 'Content-Type': 'application/json' }),
       ...options.headers,
     };
-
     const token = localStorage.getItem('token');
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
-    }
+    if (token) headers.Authorization = `Bearer ${token}`;
 
-    const config = { ...options, headers };
+    const body =
+      useForm
+        ? options.body
+        : options.body && typeof options.body !== 'string'
+        ? JSON.stringify(options.body)
+        : options.body;
+    const config = { ...options, headers, body, signal: controller.signal };
+
     console.log('API запрос:', url, config);
-    const response = await fetch(url, config);
-    const data = await response.json().catch(() => ({}));
+    try {
+      const response = await fetch(url, config);
+      console.log('HTTP status:', response.status);
+      const text = await response.text();
+      let data = {};
+      try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
 
-    if (!response.ok) {
-      console.error('API ошибка:', response.status, data);
-      if (response.status === 401 || data.detail === 'Not authenticated') {
-        localStorage.removeItem('token');
-        throw new Error('Необходима авторизация');
+      if (!response.ok) {
+        console.error('API ошибка:', response.status, data);
+        if (response.status === 401 || data.detail === 'Not authenticated') {
+          localStorage.removeItem('token');
+          throw new Error('Необходима авторизация');
+        }
+        throw new Error(data.detail || `HTTP error! status: ${response.status}`);
       }
-      throw new Error(data.detail || `HTTP error! status: ${response.status}`);
-    }
 
-    console.log('API ответ:', data);
-    return data;
+      console.log('API ответ:', data);
+      return data;
+    } catch (e) {
+      console.error('Fetch failed:', e);
+      throw e;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   get(endpoint) {
     return this.request(endpoint, { method: 'GET' });
   }
-
   post(endpoint, body, options = {}) {
     return this.request(endpoint, { method: 'POST', body, ...options });
   }
-
   put(endpoint, body, options = {}) {
     return this.request(endpoint, { method: 'PUT', body, ...options });
   }
-
   delete(endpoint) {
     return this.request(endpoint, { method: 'DELETE' });
   }
@@ -69,13 +82,11 @@ export const authService = {
       method: 'POST',
       body: formData,
     });
-    if (data && data.access_token) {
-      localStorage.setItem('token', data.access_token);
-    }
+    if (data.access_token) localStorage.setItem('token', data.access_token);
     return data;
   },
   register(userData) {
-    return apiService.post('/api/auth/register', JSON.stringify(userData));
+    return apiService.post('/api/auth/register', userData);
   },
   getCurrentUser() {
     return apiService.get('/api/auth/me');
@@ -103,39 +114,24 @@ export const trainingService = {
   },
   startSession(scenarioId) {
     if (!scenarioId) throw new Error('Scenario ID is required');
-    return apiService.post(
-      '/api/training/start',
-      JSON.stringify({ scenario_id: scenarioId })
-    );
+    return apiService.post('/api/training/start', { scenario_id: Number(scenarioId) });
   },
   sendMessage(sessionId, message) {
     if (!sessionId) throw new Error('Session ID is required');
     if (!message) throw new Error('Message is required');
-    return apiService.post(
-      `/api/training/chat/${sessionId}`,
-      JSON.stringify({ message })
-    );
+    return apiService.post(`/api/training/chat/${sessionId}`, { message });
   },
   requestHint(sessionId) {
     if (!sessionId) throw new Error('Session ID is required');
-    return apiService.post(
-      `/api/training/sessions/${sessionId}/hint`,
-      JSON.stringify({ session_id: sessionId })
-    );
+    return apiService.post(`/api/training/sessions/${sessionId}/hint`, { session_id: Number(sessionId) });
   },
   requestEvaluation(sessionId) {
     if (!sessionId) throw new Error('Session ID is required');
-    return apiService.post(
-      `/api/training/sessions/${sessionId}/evaluation`,
-      JSON.stringify({ session_id: sessionId })
-    );
+    return apiService.post(`/api/training/sessions/${sessionId}/evaluation`, { session_id: Number(sessionId) });
   },
   completeSession(sessionId, score, feedback = null) {
     if (!sessionId) throw new Error('Session ID is required');
-    return apiService.put(
-      `/api/training/sessions/${sessionId}/complete`,
-      JSON.stringify({ score, feedback })
-    );
+    return apiService.put(`/api/training/sessions/${sessionId}/complete`, { score, feedback });
   },
 };
 
@@ -154,7 +150,7 @@ export const adminService = {
     return apiService.get('/api/admin/scenarios');
   },
   createScenario(scenarioData) {
-    return apiService.post('/api/admin/scenarios', JSON.stringify(scenarioData));
+    return apiService.post('/api/admin/scenarios', scenarioData);
   },
   deleteScenario(scenarioId) {
     return apiService.delete(`/api/admin/scenarios/${scenarioId}`);

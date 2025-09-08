@@ -45,7 +45,13 @@ class ScenarioResponse(BaseModel):
     class Config:
         from_attributes = True
 
-# Training session schemas
+# Token schema
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+    user: UserResponse
+
+# Тренировка
 class TrainingSessionCreate(BaseModel):
     scenario_id: int
 
@@ -53,16 +59,23 @@ class TrainingSessionResponse(BaseModel):
     id: int
     user_id: int
     scenario_id: int
-    # status: str
-    score: Optional[int] = None
+    score: Optional[float] = None
     started_at: datetime
     completed_at: Optional[datetime] = None
-
     class Config:
         from_attributes = True
 
-# Token schema
-class Token(BaseModel):
-    access_token: str
-    token_type: str
-    user: UserResponse
+class ChatMessageRequest(BaseModel):
+    message: str
+
+class EvaluationRequest(BaseModel):
+    session_id: int
+
+class CompleteSessionRequest(BaseModel):
+    score: Optional[float] = None
+    feedback: Optional[str] = None  # если в БД JSON, смените на Optional[dict]
+
+class ChatResponse(BaseModel):
+    message: str
+    is_question: bool = True
+    evaluation: Optional[dict] = None

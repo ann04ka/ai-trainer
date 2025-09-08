@@ -1,10 +1,9 @@
 import logging, os
 os.environ["PYTHONVERBOSE"] = "1"
-# Настройка логгера
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger("uvicorn.error")
 
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
@@ -13,6 +12,9 @@ from app.database.models import User, Scenario, TrainingSession
 from app.api.routes import auth, admin, training, scenarios
 from app.core.security import get_password_hash
 
+from app.services.langflow_bootstrap import ensure_flow_exists
+
+
 logger.debug("Импорт модулей завершён")  # PIN
 
 # Создание таблиц
@@ -20,6 +22,14 @@ Base.metadata.create_all(bind=engine)
 logger.debug("Таблицы созданы или уже существуют")  # PIN
 
 app = FastAPI(title="AI Trainer API", version="1.0.0")
+
+@app.middleware("http")
+async def catch_exceptions_middleware(request: Request, call_next):
+    try:
+        return await call_next(request)
+    except Exception as e:
+        logger.exception("Unhandled error at %s: %s", request.url, e)
+        return JSONResponse(status_code=500, content={"detail": "Internal Server Error"})
 
 # CORS
 app.add_middleware(
@@ -38,6 +48,11 @@ app.include_router(training.router, prefix="/api/training", tags=["training"])
 app.include_router(scenarios.router, prefix="/api/scenarios", tags=["scenarios"])
 logger.debug("Маршруты зарегистрированы")  # PIN
 
+@app.on_event("startup")
+async def bootstrap_langflow():
+    from app.services.langflow_bootstrap import ensure_flow_exists
+    await ensure_flow_exists()
+    
 @app.on_event("startup")
 def create_initial_users():
     logger.debug("Старт create_initial_users")  # PIN
