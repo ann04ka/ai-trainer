@@ -1,6 +1,6 @@
-# app/api/routes/training.py
+# backend/app/api/routes/training.py  
 from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status, Request
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from datetime import datetime
 from pydantic import BaseModel
@@ -8,23 +8,18 @@ import logging
 
 from app.api.deps import get_db, get_current_user
 from app.api.schemas import (
-    TrainingSessionCreate,
-    TrainingSessionResponse,
-    ChatMessageRequest,
-    CompleteSessionRequest,
-    EvaluationRequest,
-    ChatResponse,
+    TrainingSessionCreate, TrainingSessionResponse, ChatMessageRequest,
+    CompleteSessionRequest, EvaluationRequest, ChatResponse,
 )
 from app.database.models import TrainingSession, Scenario, User
-from app.services.langflow_client import run_flow
+from app.services.ai_service import chat_with_ai, get_hint, get_evaluation
 
 logger = logging.getLogger("uvicorn.error")
 router = APIRouter()
 
 @router.get("/sessions", response_model=List[TrainingSessionResponse])
 def get_training_sessions(
-    skip: int = 0,
-    limit: int = 100,
+    skip: int = 0, limit: int = 100,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -32,16 +27,13 @@ def get_training_sessions(
         db.query(TrainingSession)
         .filter(TrainingSession.user_id == current_user.id)
         .order_by(TrainingSession.started_at.desc())
-        .offset(skip)
-        .limit(limit)
-        .all()
+        .offset(skip).limit(limit).all()
     )
     return sessions
 
 @router.get("/sessions/{session_id}", response_model=TrainingSessionResponse)
 def get_training_session(
-    session_id: int,
-    db: Session = Depends(get_db),
+    session_id: int, db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
     session = (
@@ -50,10 +42,10 @@ def get_training_session(
         .first()
     )
     if not session:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Training session not found")
+        raise HTTPException(status_code=404, detail="Training session not found")
     return session
 
-@router.post("/start", response_model=TrainingSessionResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/start", response_model=TrainingSessionResponse, status_code=201)
 def start_training_session(
     session_data: TrainingSessionCreate,
     db: Session = Depends(get_db),
@@ -61,8 +53,8 @@ def start_training_session(
 ):
     scenario = db.query(Scenario).filter(Scenario.id == session_data.scenario_id).first()
     if not scenario:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Scenario not found")
-
+        raise HTTPException(status_code=404, detail="Scenario not found")
+    
     new_session = TrainingSession(
         user_id=current_user.id,
         scenario_id=scenario.id,
@@ -75,9 +67,8 @@ def start_training_session(
     return new_session
 
 @router.post("/chat/{session_id}", response_model=ChatResponse)
-async def chat_with_ai(
-    session_id: int,
-    payload: ChatMessageRequest,
+async def chat_with_trainer(
+    session_id: int, payload: ChatMessageRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -87,14 +78,21 @@ async def chat_with_ai(
         .first()
     )
     if not session:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Training session not found")
+        raise HTTPException(status_code=404, detail="Training session not found")
     if session.status != "in_progress":
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Session is not active")
+        raise HTTPException(status_code=400, detail="Session is not active")
+    
+    try:
+        # Получаем сценарий для контекста
+        scenario = db.query(Scenario).filter(Scenario.id == session.scenario_id).first()
+        context_message = f"Сценарий тренировки: {scenario.title}. Сообщение пользователя: {payload.message}"
+        
+        ai_response = await chat_with_ai(context_message, str(session_id))
+        return {"message": ai_response, "is_question": True, "evaluation": None}
+    except Exception as e:
+        logger.error(f"Chat error: {e}")
+        return {"message": "Спасибо за ваш ответ. Расскажите больше о ситуации.", "is_question": True, "evaluation": None}
 
-    ai = await run_flow(payload.message, session_id=str(session_id))
-    return {"message": ai.get("message", "Спасибо, продолжим."), "is_question": True, "evaluation": None}
-
-# Hint models
 class HintRequest(BaseModel):
     session_id: int
 
@@ -103,8 +101,7 @@ class HintResponse(BaseModel):
 
 @router.post("/sessions/{session_id}/hint", response_model=HintResponse)
 async def request_hint(
-    session_id: int,
-    payload: HintRequest,
+    session_id: int, payload: HintRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -114,22 +111,20 @@ async def request_hint(
         .first()
     )
     if not session:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Training session not found")
-    if session.status != "in_progress":
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Session is not active")
-
-    prompt = (
-        "Дай одну краткую, полезную подсказку для следующего шага в тренировке soft-skills. "
-        "Формулируй на русском, 1-2 предложения."
-    )
-    ai = await run_flow(prompt, session_id=f"hint-{session_id}")
-    hint_text = ai.get("message", "Подсказка: сформулируйте уточняющий вопрос.")
-    return {"hint": hint_text}
+        raise HTTPException(status_code=404, detail="Training session not found")
+    
+    try:
+        scenario = db.query(Scenario).filter(Scenario.id == session.scenario_id).first()
+        context = f"{scenario.title}: {scenario.description}"
+        hint_text = await get_hint(context)
+        return {"hint": hint_text}
+    except Exception as e:
+        logger.error(f"Hint error: {e}")
+        return {"hint": scenario.hint if scenario and scenario.hint else "Попробуйте задать уточняющий вопрос."}
 
 @router.post("/sessions/{session_id}/evaluation")
 async def request_evaluation(
-    session_id: int,
-    payload: EvaluationRequest,
+    session_id: int, payload: EvaluationRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -139,22 +134,20 @@ async def request_evaluation(
         .first()
     )
     if not session:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Training session not found")
-
-    history_text = "Нет истории."
-    eval_prompt = (
-        "Оцени диалог тренировки soft skills по шкале 0-100, "
-        "дай краткую обратную связь и 3 рекомендации. "
-        f"История:\n{history_text}\n"
-        "Верни JSON с полями: score, feedback, recommendations."
-    )
-    ai = await run_flow(eval_prompt, session_id=f"eval-{session_id}")
-    return {"message": ai.get("message", "Оценка сформирована.")}
+        raise HTTPException(status_code=404, detail="Training session not found")
+    
+    try:
+        scenario = db.query(Scenario).filter(Scenario.id == session.scenario_id).first()
+        context = f"Сценарий: {scenario.title}. Тренировка завершена."
+        evaluation = await get_evaluation(context)
+        return {"message": evaluation}
+    except Exception as e:
+        logger.error(f"Evaluation error: {e}")
+        return {"message": "Тренировка завершена успешно! Вы показали хорошие навыки коммуникации."}
 
 @router.put("/sessions/{session_id}/complete")
 def complete_training_session(
-    session_id: int,
-    payload: CompleteSessionRequest,
+    session_id: int, payload: CompleteSessionRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -164,10 +157,10 @@ def complete_training_session(
         .first()
     )
     if not session:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Training session not found")
+        raise HTTPException(status_code=404, detail="Training session not found")
     if session.status == "completed":
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Session already completed")
-
+        raise HTTPException(status_code=400, detail="Session already completed")
+    
     session.status = "completed"
     session.score = payload.score
     session.feedback = payload.feedback

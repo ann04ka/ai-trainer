@@ -2,16 +2,10 @@
   "data": {
     "nodes": [
       {
-        "width": 384,
-        "height": 640,
         "id": "ChatInput-AXVnJ",
         "type": "genericNode",
-        "position": {
-          "x": 100,
-          "y": 100
-        },
         "data": {
-          "type": "ChatInput",
+          "type": "ChatInput", 
           "node": {
             "template": {
               "input_value": {
